@@ -6,13 +6,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-a1=7h)xovwi4k@-7n74q0qd8eqap5y#2dy60cpk=ahnrf-#i1p')
 
 # Cambiar esto en producción si quieres desactivar debug
-DEBUG = os.getenv('RENDER', False) != 'true'
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = [
-    os.getenv('RENDER_EXTERNAL_HOSTNAME', ''),
-    'localhost',
-    '127.0.0.1'
-]
+ALLOWED_HOSTS = ['*'] # Permite Vercel, Render, Localhost. En producción estricta, definir hosts específicos.
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
