@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { getApiUrl } from '../api/config';
 import { Link } from 'react-router-dom';
 
 function Certifications() {
@@ -7,7 +8,7 @@ function Certifications() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('http://127.0.0.1:8000/api/certifications/')
+        axios.get(getApiUrl('/api/certifications/'))
             .then(res => {
                 setCertifications(res.data);
                 setLoading(false);
@@ -26,16 +27,17 @@ function Certifications() {
             <div className="row g-4">
                 {certifications.map(cert => (
                     <div className="col-md-6 col-lg-4" key={cert.id}>
-                        <div className="card h-100 shadow-sm border-0">
+                        <div className="glass-card h-100 overflow-hidden d-flex flex-column p-4">
                             {cert.image && (
-                                <img src={`http://127.0.0.1:8000/media/${cert.image.replace(/^\/?media\//, '').replace(/^\//, '')}`} className="card-img-top p-3" alt={cert.title} style={{ height: '200px', objectFit: 'contain' }} />
+                                <div className="text-center mb-4">
+                                    <img src={getApiUrl(cert.image)} className="rounded-3 w-100" alt={cert.title} style={{ height: '180px', objectFit: 'contain' }} />
+                                </div>
                             )}
-                            <div className="card-body">
-                                <h5 className="card-title fw-bold text-primary">{cert.title}</h5>
-                                <p className="card-text text-muted small">{cert.description}</p>
-                            </div>
-                            <div className="card-footer bg-white border-top-0 pb-4 text-center">
-                                <Link to={`/certifications/${cert.id}`} className="btn btn-outline-primary w-100 fw-bold">
+                            <h4 className="fw-bold mb-3">{cert.title}</h4>
+                            <p className="text-secondary small mb-4" style={{ lineHeight: '1.6' }}>{cert.description}</p>
+                            
+                            <div className="mt-auto">
+                                <Link to={`/certifications/${cert.id}`} className="btn-premium w-100 text-center py-2 d-block">
                                     <i className="fas fa-book-reader me-2"></i>Iniciar Estudio
                                 </Link>
                             </div>

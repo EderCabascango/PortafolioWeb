@@ -2,19 +2,25 @@ from django.urls import path, include
 from . import views
 from main.api.views import predict_lstm, predict_csv
 
+from django.views.generic import RedirectView
+import os
+
+# En desarrollo, redirigimos todo al puerto de Vite (5174)
+# En producción (Render), esto se manejaría de otra forma o sirviendo el build
+VITE_URL = "http://localhost:5174"
+
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('portfolio/', views.portfolio, name='portfolio'),
-    path('project/<int:project_id>/', views.project_detail, name='project_detail'),
-    path('blog/', views.blog, name='blog'),
-    path('blog/<int:post_id>/', views.blog_detail, name='blog_detail'),
-    path('about/', views.about, name='about'),
-    path('cv/', views.cv, name='cv'),
-    path('books/', views.books, name='books'),
-    path('books/<int:book_id>/', views.book_detail, name='book_detail'),
+    # Redirecciones al Frontend (Vite)
+    path('', RedirectView.as_view(url=VITE_URL), name='go-to-vite'),
+    path('portfolio/', RedirectView.as_view(url=f"{VITE_URL}/portfolio")),
+    path('books/', RedirectView.as_view(url=f"{VITE_URL}/books")),
+    path('certifications/', RedirectView.as_view(url=f"{VITE_URL}/certifications")),
+    path('blog/', RedirectView.as_view(url=f"{VITE_URL}/blog")),
+    
+    # API y Backend
     path('api/', include('main.api.urls')),
     path('project/<int:project_id>/demo/', views.project_demo, name='project_demo'),
-    path('aboutme/', views.aboutme, name='aboutme'),
-    path('certifications/', views.certifications, name='certifications'),
-    path('certification/<int:cert_id>/', views.certification_detail, name='certification_detail'),
+
+    # Catch-all redirect para cualquier otra ruta (asegura que siempre usen el Front de Vite)
+    path('<path:resource>', RedirectView.as_view(url=f"{VITE_URL}/%(resource)s"), name='catch-all'),
 ]

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { getApiUrl } from '../api/config';
 
 function Books() {
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('http://127.0.0.1:8000/api/books/')
+        axios.get(getApiUrl('/api/books/'))
             .then(res => {
                 setBooks(res.data);
                 setLoading(false);
@@ -25,28 +26,37 @@ function Books() {
             <h1 className="fw-bold mb-4">Libros y Recursos</h1>
             <div className="row g-4">
                 {books.map(book => (
-                    <div className="col-md-6 col-lg-3" key={book.id}>
-                        <div className="card h-100 shadow-sm border-0">
-                            {book.cover && (
-                                <Link to={`/books/${book.id}`}>
-                                    <img src={book.cover.startsWith('http') ? book.cover : `http://127.0.0.1:8000/media/${book.cover.replace(/^\/?media\//, '').replace(/^\//, '')}`} className="card-img-top p-3" alt={book.title} style={{ height: '300px', objectFit: 'contain', cursor: 'pointer' }} />
-                                </Link>
-                            )}
-                            <div className="card-body">
-                                <Link to={`/books/${book.id}`} className="text-decoration-none">
-                                    <h5 className="card-title fw-bold text-dark">{book.title}</h5>
-                                </Link>
-                                <h6 className="card-subtitle mb-2 text-muted">{book.author}</h6>
-                                <p className="card-text small text-secondary">{book.summary_md?.substring(0, 100)}...</p>
+                    <div className="col-md-6 col-lg-4" key={book.id}>
+                        <div className="glass-card h-100 overflow-hidden d-flex flex-column p-4">
+                            <div className="text-center mb-4">
+                                {book.cover && (
+                                    <img 
+                                        src={getApiUrl(book.cover)} 
+                                        className="rounded-3 shadow-sm" 
+                                        alt={book.title} 
+                                        style={{ height: '220px', objectFit: 'contain' }} 
+                                    />
+                                )}
                             </div>
-                            <div className="card-footer bg-transparent border-top-0 pb-3 d-flex gap-2">
-                                <Link to={`/books/${book.id}`} className="btn btn-sm btn-dark w-100 py-2">Leer Resumen <i className="fas fa-arrow-right ms-1"></i></Link>
-                                {book.pdf_file && (
-                                    <a href={`http://127.0.0.1:8000/media/${book.pdf_file.replace(/^\/?media\//, '').replace(/^\//, '')}`} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline-danger w-50 py-2" title="PDF"><i className="fas fa-file-pdf"></i></a>
-                                )}
-                                {book.epub_file && (
-                                    <a href={`http://127.0.0.1:8000/media/${book.epub_file.replace(/^\/?media\//, '').replace(/^\//, '')}`} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline-info w-50 py-2" title="EPub"><i className="fas fa-book-open"></i></a>
-                                )}
+                            <h4 className="fw-bold mb-1">{book.title}</h4>
+                            <p className="text-primary small mb-3">{book.author}</p>
+                            <p className="text-secondary small mb-4" style={{ lineHeight: '1.6' }}>{book.summary_md?.substring(0, 150)}...</p>
+                            
+                            <div className="mt-auto">
+                                <div className="d-flex gap-2">
+                                    <Link to={`/books/${book.id}`} className="btn-premium flex-grow-1 text-center py-2">
+                                        Resumen
+                                    </Link>
+                                    {(book.pdf_file || book.epub_file) && (
+                                        <div className="d-flex gap-2">
+                                            {book.pdf_file && (
+                                                <a href={`http://127.0.0.1:8000/media/${book.pdf_file.replace(/^\/?media\//, '').replace(/^\//, '')}`} target="_blank" rel="noopener noreferrer" className="btn-premium-outline px-3 py-2" title="PDF">
+                                                    <i className="fas fa-file-pdf"></i>
+                                                </a>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                         </div>
                     </div>

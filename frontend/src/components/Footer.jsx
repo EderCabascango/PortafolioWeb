@@ -13,7 +13,8 @@ function Footer() {
                                 { icon: 'fab fa-github', url: 'https://github.com/EderCabascango', color: '#333' },
                                 { icon: 'fab fa-linkedin-in', url: 'https://www.linkedin.com/in/wladimir-cabascango-data/', color: '#0077b5' },
                                 { icon: 'fab fa-instagram', url: 'https://www.instagram.com/wladimireder/', color: '#e4405f' },
-                                { icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/ederwladimir.cabascangovelasquez.7', color: '#1877f2' }
+                                { icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/ederwladimir.cabascangovelasquez.7', color: '#1877f2' },
+                                { icon: 'fab fa-tiktok', url: 'https://www.tiktok.com/@wlad8eder', color: '#000000' }
                             ].map((social, index) => (
                                 <a 
                                     key={index}

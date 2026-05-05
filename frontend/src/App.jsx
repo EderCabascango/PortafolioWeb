@@ -8,6 +8,7 @@ import CertificationDetail from './pages/CertificationDetail'
 import Books from './pages/Books'
 import BookDetail from './pages/BookDetail'
 import ProjectDetail from './pages/ProjectDetail'
+import AboutMe from './pages/AboutMe'
 import CV from './pages/CV'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="/books/:id" element={<BookDetail />} />
         <Route path="/certifications" element={<Certifications />} />
         <Route path="/certifications/:id" element={<CertificationDetail />} />
+        <Route path="/aboutme" element={<AboutMe />} />
         <Route path="/cv" element={<CV />} />
       </Routes>
     </Layout>

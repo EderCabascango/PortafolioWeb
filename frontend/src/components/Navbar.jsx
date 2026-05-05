@@ -34,7 +34,8 @@ function Navbar() {
                             { name: 'Proyectos', path: '/projects' },
                             { name: 'Certificaciones', path: '/certifications' },
                             { name: 'Libros', path: '/books' },
-                            { name: 'Blog', path: '/blog' }
+                            { name: 'Blog', path: '/blog' },
+                            { name: 'Sobre mí', path: '/aboutme' }
                         ].map((link, index) => (
                             <li className="nav-item" key={index}>
                                 <Link className="nav-link px-3 py-2 rounded-pill small fw-medium text-white-50" to={link.path} style={{ transition: 'all 0.3s ease' }}>

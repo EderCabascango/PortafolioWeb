@@ -9,8 +9,8 @@ class Project(models.Model):
     github_link = models.URLField(blank=True, null=True)
     demo_link = models.URLField(blank=True, null=True)  # para ver la demo online
     
-    # ✅ Ahora solo guarda el nombre del archivo, no una ruta de media
-    image = models.CharField(max_length=255, blank=True, null=True)
+    # ✅ Cambiado a ImageField para permitir subida desde el administrador
+    image = models.ImageField(upload_to='project_images/', blank=True, null=True)
     
     tags = models.CharField(max_length=200, blank=True, null=True)  # filtros por tecnología
     created_at = models.DateTimeField(auto_now_add=True)

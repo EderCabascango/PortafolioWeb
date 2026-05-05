@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { getApiUrl } from '../api/config';
 
 function Home() {
     const [projects, setProjects] = useState([]);
+    const [books, setBooks] = useState([]);
     const [githubRepos, setGithubRepos] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -18,36 +20,12 @@ function Home() {
         const fetchData = async () => {
             try {
                 // Fetch internal projects
-                const projectsRes = await axios.get('http://127.0.0.1:8000/api/projects/');
-                let dbProjects = projectsRes.data;
-                
-                // Define the Star Projects manually to ensure they appear even if not in DB
-                const featuredProjects = [
-                    {
-                        id: 'roseflow-ai',
-                        title: 'RoseFlow AI - E2E Logistics Platform',
-                        description: 'Plataforma industrial de IA para el sector florícola. Integra Computer Vision para clasificación de exportación, LLMs para ingesta documental y optimización de rutas con Google OR-Tools. Desplegada en Azure.',
-                        technologies: ['Python', 'YOLOv8', 'LangChain', 'OR-Tools', 'Azure'],
-                        github_link: 'https://github.com/EderCabascango/roseflow-ai',
-                        image: 'http://127.0.0.1:8000/static/images/roseflow.png' // Fallback to a placeholder if needed
-                    },
-                    {
-                        id: 'fuyu-rag',
-                        title: 'Fuyu Enterprise RAG',
-                        description: 'Sistema de Retrieval Augmented Generation (RAG) para análisis de documentos corporativos. Implementado con ChromaDB y OpenRouter para orquestación de modelos LLM avanzados con contexto dinámico.',
-                        technologies: ['Python', 'ChromaDB', 'OpenRouter', 'LangChain', 'RAG'],
-                        github_link: 'https://github.com/EderCabascango/fuyu-enterprise-rag',
-                        image: 'http://127.0.0.1:8000/static/images/fuyu_rag.png'
-                    }
-                ];
+                const projectsRes = await axios.get(getApiUrl('/api/projects/'));
+                setProjects(projectsRes.data);
 
-                // Merge and filter
-                const others = dbProjects.filter(p => 
-                    !p.title.toLowerCase().includes('roseflow') && 
-                    !p.title.toLowerCase().includes('fuyu-enterprise-rag')
-                );
-                
-                setProjects([...featuredProjects, ...others].slice(0, 3));
+                // Fetch internal books
+                const booksRes = await axios.get(getApiUrl('/api/books/'));
+                setBooks(booksRes.data.slice(0, 3));
 
                 // Fetch GitHub repos
                 const githubRes = await axios.get(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`);
@@ -76,9 +54,15 @@ function Home() {
                         <p className="lead text-secondary mb-5 mt-4" style={{ maxWidth: '650px', lineHeight: '1.8', fontSize: '1.2rem' }}>
                             Diseño y despliego arquitecturas de Inteligencia Artificial que escalan del laboratorio a la producción industrial. Especializado en el ciclo de vida completo (E2E) de la IA, con enfoque en Computer Vision, Optimización Logística y Sistemas RAG sobre infraestructuras cloud (Azure/GCP).
                         </p>
-                        <div className="d-flex gap-3">
-                            <a href="#projects" className="btn-premium px-5 py-3 shadow-lg">
+                        <div className="d-flex flex-wrap gap-3">
+                            <Link to="/projects" className="btn-fuyu btn-premium text-decoration-none">
                                 <i className="fas fa-rocket me-2"></i> Ver Proyectos
+                            </Link>
+                            <a href="https://wa.me/593939008880" target="_blank" rel="noopener noreferrer" className="btn-fuyu btn-whatsapp text-decoration-none">
+                                <i className="fab fa-whatsapp me-2 fs-4"></i> WhatsApp
+                            </a>
+                            <a href="mailto:wladimireder@gmail.com" className="btn-fuyu btn-email text-decoration-none">
+                                <i className="far fa-envelope me-2 fs-5"></i> Email
                             </a>
                         </div>
                     </div>
@@ -86,7 +70,7 @@ function Home() {
                         <div className="position-relative d-inline-block">
                             <div className="position-absolute top-50 start-50 translate-middle" style={{ width: '120%', height: '120%', background: 'var(--accent-gradient)', filter: 'blur(80px)', opacity: '0.1', zIndex: -1 }}></div>
                             <img 
-                                src={`http://127.0.0.1:8000/static/images/profile.png`} 
+                                src={getApiUrl('/static/images/profile.webp')} 
                                 alt="Wladimir Cabascango" 
                                 className="rounded-circle shadow-lg border border-secondary border-opacity-10 grayscale-on-hover mb-4"
                                 style={{ width: "380px", height: "380px", objectFit: "cover", transition: 'all 0.5s ease' }} 
@@ -97,7 +81,8 @@ function Home() {
                                     { icon: 'fab fa-github', url: 'https://github.com/EderCabascango' },
                                     { icon: 'fab fa-linkedin-in', url: 'https://www.linkedin.com/in/wladimir-cabascango-data/' },
                                     { icon: 'fab fa-instagram', url: 'https://www.instagram.com/wladimireder/' },
-                                    { icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/ederwladimir.cabascangovelasquez.7' }
+                                    { icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/ederwladimir.cabascangovelasquez.7' },
+                                    { icon: 'fab fa-tiktok', url: 'https://www.tiktok.com/@wlad8eder' }
                                 ].map((social, index) => (
                                     <a key={index} href={social.url} target="_blank" rel="noopener noreferrer" className="social-hero-btn">
                                         <i className={social.icon}></i>
@@ -122,78 +107,159 @@ function Home() {
             </div>
 
             <div className="container">
-                {/* Specialties Section */}
-ion (Upgrade Técnico) */}
-                <div className="row g-4 mb-5">
-                    {[
-                        { 
-                            icon: 'fa-chart-pie', 
-                            title: 'Data Science', 
-                            desc: 'Análisis avanzado y extracción de insights de datos no estructurados. Especialista en procesamiento de imágenes y señales para la toma de decisiones predictivas.' 
-                        },
-                        { 
-                            icon: 'fa-brain', 
-                            title: 'Machine Learning', 
-                            desc: 'Desarrollo de modelos complejos: desde arquitecturas YOLO para visión artificial hasta motores de optimización heurística (OR-Tools) y sistemas de lenguaje con RAG.' 
-                        },
-                        { 
-                            icon: 'fa-cogs', 
-                            title: 'MLOps', 
-                            desc: 'Orquestación de pipelines E2E utilizando Docker, CI/CD y monitoreo de modelos. Despliegue de infraestructura escalable y robusta para garantizar la estabilidad de soluciones de IA en producción.' 
-                        }
-                    ].map((item, index) => (
-                        <div className="col-md-4" key={index}>
-                            <div className="glass-card p-5 h-100 border-opacity-10">
-                                <div className="mb-4 d-inline-flex p-3 rounded-4" style={{ background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.1)' }}>
-                                    <i className={`fas ${item.icon} fa-2x`} style={{ color: 'var(--accent-primary)' }}></i>
+                {/* Especialidades Section */}
+                <div className="py-5 mb-5">
+                    <div className="row g-4">
+                        {[
+                            {
+                                title: "Data Science & AI",
+                                icon: "fa-brain",
+                                color: "#8b5cf6", // Purple
+                                glow: "rgba(139, 92, 246, 0.4)",
+                                points: [
+                                    "Arquitecturas RAG Enterprise con orquestación de LLMs (GPT-4o/Claude).",
+                                    "Soluciones de Visión Artificial para conteo y clasificación de productos industriales.",
+                                    "Optimización logística de rutas (VRP) mediante programación heurística avanzada."
+                                ]
+                            },
+                            {
+                                title: "MLOps & Infrastructure",
+                                icon: "fa-infinity",
+                                color: "#3b82f6", // Blue
+                                glow: "rgba(59, 130, 246, 0.4)",
+                                points: [
+                                    "Gestión del ciclo de vida de IA (E2E) con MLflow, Airflow y Docker.",
+                                    "Despliegue de infraestructura segura y escalable en Azure usando Bicep (IaC).",
+                                    "Monitoreo de salud de modelos y observabilidad con Application Insights."
+                                ]
+                            },
+                            {
+                                title: "Data & BI",
+                                icon: "fa-chart-bar",
+                                color: "#06b6d4", // Cyan
+                                glow: "rgba(6, 182, 212, 0.4)",
+                                points: [
+                                    "Diseño de pipelines ETL automatizados para la integración de múltiples fuentes de datos.",
+                                    "Construcción de Dashboards estratégicos en Power BI vinculados a Data Lakes.",
+                                    "Transformación de datos crudos en insights accionables para la prevención de fallos."
+                                ]
+                            }
+                        ].map((item, index) => (
+                            <div className="col-lg-4 col-md-6" key={index}>
+                                <div className="specialty-card p-5 rounded-4 h-100" style={{ '--card-glow-color': item.glow }}>
+                                    <div className="specialty-icon-wrapper" style={{ color: item.color }}>
+                                        <i className={`fas ${item.icon} fa-2x`}></i>
+                                    </div>
+                                    <h3 className="fw-bold mb-4" style={{ 
+                                        background: `linear-gradient(135deg, ${item.color} 0%, white 100%)`,
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        fontSize: '1.5rem'
+                                    }}>{item.title}</h3>
+                                    <ul className="list-unstyled specialty-list mb-0">
+                                        {item.points.map((point, i) => (
+                                            <li key={i} className="d-flex align-items-start mb-3">
+                                                <i className="fas fa-caret-right mt-1 me-2" style={{ color: item.color, opacity: 0.6 }}></i>
+                                                {point}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
-                                <h4 className="fw-bold mb-3">{item.title}</h4>
-                                <p className="text-secondary small mb-0" style={{ lineHeight: '1.7' }}>{item.desc}</p>
                             </div>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
 
-                {/* Internal Projects Section */}
-                <div id="projects" className="py-5">
-                    <div className="d-flex justify-content-between align-items-end mb-5">
-                        <div>
-                            <h2 className="section-title mb-1">Ingeniería & <span className="text-gradient">Sistemas de IA</span></h2>
-                            <p className="text-secondary">Soluciones de nivel industrial con enfoque en resultados de negocio.</p>
-                        </div>
-                        <Link to="/projects" className="btn-premium-outline mb-3">Explorar Hub de Aplicaciones</Link>
-                    </div>
-                    <div className="row g-4">
-                        {projects.map((project, idx) => (
-                            <div className={idx === 0 ? "col-12" : "col-md-6"} key={project.id}>
-                                <div className={`glass-card h-100 overflow-hidden d-flex flex-column ${idx === 0 ? 'flex-lg-row' : ''}`}>
-                                    {project.image && (
-                                        <div className={`position-relative ${idx === 0 ? 'col-lg-6' : ''}`} style={{ height: idx === 0 ? '400px' : '250px', overflow: 'hidden' }}>
-                                            <img 
-                                                src={project.image.startsWith('http') ? project.image : `http://127.0.0.1:8000/media/${project.image.replace(/^\/?media\//, '').replace(/^\//, '')}`} 
-                                                className="w-100 h-100" 
-                                                alt={project.title} 
-                                                style={{ objectFit: 'cover' }} 
-                                            />
-                                            <div className="position-absolute top-0 end-0 p-3">
-                                                <span className="badge-tech bg-dark bg-opacity-75 backdrop-blur">{project.tags?.split(',')[0]}</span>
+                {/* Professional Experience Section */}
+                <div className="py-5 mb-5">
+                    <h2 className="section-title mb-5">Trayectoria <span className="text-gradient">Profesional</span></h2>
+                    
+                    <div className="experience-timeline">
+                        {[
+                            {
+                                company: "FUYU",
+                                role: "Fundador & Arquitecto de Soluciones de IA",
+                                period: "Enero 2026 – Presente",
+                                location: "Cayambe, Ecuador",
+                                tags: ["SaaS", "Marketplace B2B", "Computer Vision", "RAG", "MLOps", "Azure AI"],
+                                achievements: [
+                                    "Fundé y lidero una startup tecnológica especializada en la digitalización, optimización logística y comercialización para el sector florícola mediante IA.",
+                                    "Desarrollé FuyuApp: SaaS/Marketplace B2B con gestión de inventario en frío, validación KYB (RUC) y comunicación en tiempo real vía WebSockets.",
+                                    "Diseñé RoseFlow AI: Plataforma E2E con modelos de Computer Vision para clasificación, optimización de rutas con OR-Tools y asistente RAG con PGVector.",
+                                    "Construí Fuyu Enterprise RAG: Sistema de gestión empresarial basado en Azure AI Search y GPT-4o con búsqueda híbrida e infraestructura IaC (Bicep)."
+                                ]
+                            },
+                            {
+                                company: "SAITEL.EC",
+                                role: "Ingeniero en Machine Learning / Ingeniero de Datos",
+                                period: "Octubre 2020 – Febrero 2026",
+                                location: "Quito, Ecuador",
+                                tags: ["XGBoost", "MLflow", "Airflow", "Power BI", "Azure Data Lake"],
+                                achievements: [
+                                    "Construí e implementé modelo de predicción de fallos de WAN (precisión del 85%), reduciendo la detección de fallos de 3 horas a 30 minutos.",
+                                    "Diseñé tubería MLOps con Azure ML y MLflow para reentrenamiento automatizado sin tiempo de inactividad.",
+                                    "Automaticé sistema de reportes de red reduciendo errores en 25% y tiempo de procesamiento en 40%.",
+                                    "Construí tableros de monitoreo en tiempo real siguiendo 50+ KPIs con alertas automáticas."
+                                ]
+                            },
+                            {
+                                company: "GADIP CAYAMBE",
+                                role: "Analista de TI Junior",
+                                period: "Junio 2019 – Diciembre 2019",
+                                location: "Cayambe, Ecuador",
+                                tags: ["MySQL", "LAN/WLAN", "IT Support"],
+                                achievements: [
+                                    "Resolví problemas de red LAN/WLAN y proporcioné soporte técnico en infraestructura municipal.",
+                                    "Realicé análisis de bases de datos MySQL para apoyar toma de decisiones estratégicas."
+                                ]
+                            },
+                            {
+                                company: "GOBLIN TECHNOLOGY CENTER",
+                                role: "Técnico de Sistemas LAN",
+                                period: "Enero 2010 – Junio 2015",
+                                location: "Quito, Ecuador",
+                                tags: ["Hardware", "CCTV", "Network Infrastructure"],
+                                achievements: [
+                                    "Implementé infraestructura empresarial de LAN/WLAN para 100+ usuarios.",
+                                    "Desplegué y administré sistemas de seguridad CCTV y realicé mantenimiento de hardware."
+                                ]
+                            }
+                        ].map((exp, index) => (
+                            <div className="experience-item glass-card p-4 p-md-5 mb-5 border-opacity-5" key={index}>
+                                <div className="row">
+                                    <div className="col-md-4 mb-4 mb-md-0">
+                                        <div className="d-flex flex-column h-100">
+                                            <div className="text-primary fw-bold mb-2" style={{ letterSpacing: '1px', fontSize: '0.9rem' }}>{exp.period}</div>
+                                            <h4 className="fw-bold text-white mb-2" style={{ fontSize: '1.5rem' }}>{exp.company}</h4>
+                                            <div className="text-secondary small mb-4">
+                                                <i className="fas fa-map-marker-alt me-2 text-primary"></i>{exp.location}
+                                            </div>
+                                            <div className="mt-auto d-flex flex-wrap gap-2">
+                                                {exp.tags.map((tag, i) => (
+                                                    <span key={i} className="tech-tag">{tag}</span>
+                                                ))}
                                             </div>
                                         </div>
-                                    )}
-                                    <div className={`p-5 d-flex flex-column justify-content-center ${idx === 0 ? 'col-lg-6' : ''}`}>
-                                        <h3 className="fw-bold mb-3">{project.title}</h3>
-                                        <p className="text-secondary mb-4" style={{ fontSize: '1rem', lineHeight: '1.6' }}>{project.description}</p>
-                                        <div className="mt-auto">
-                                            <Link to={`/projects/${project.id}`} className="btn-premium px-4 py-2">
-                                                <i className="fas fa-binoculars me-2"></i> Análisis del Proyecto
-                                            </Link>
-                                        </div>
+                                    </div>
+                                    <div className="col-md-8">
+                                        <h5 className="fw-bold text-gradient mb-4" style={{ fontSize: '1.2rem' }}>{exp.role}</h5>
+                                        <ul className="list-unstyled">
+                                            {exp.achievements.map((item, i) => (
+                                                <li key={i} className="text-secondary mb-3 d-flex align-items-start" style={{ fontSize: '1rem', lineHeight: '1.6' }}>
+                                                    <div className="mt-1 me-3 d-flex align-items-center justify-content-center rounded-circle" style={{ minWidth: '20px', height: '20px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
+                                                        <i className="fas fa-check text-primary" style={{ fontSize: '0.6rem' }}></i>
+                                                    </div>
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
+
 
                 {/* GitHub Recent Repos */}
                 <div className="py-5 mt-5">
@@ -241,9 +307,15 @@ ion (Upgrade Técnico) */}
                         <p className="text-secondary mb-5 mx-auto" style={{ maxWidth: '700px', fontSize: '1.1rem' }}>
                             Mi enfoque combina el rigor científico con la ingeniería de producción para garantizar que los modelos de Machine Learning no solo sean precisos, sino también estables, escalables y rentables.
                         </p>
-                        <div className="d-flex justify-content-center gap-3">
-                            <a href="http://127.0.0.1:8000/static/files/cv.pdf" target="_blank" rel="noopener noreferrer" className="btn-premium px-5">
+                        <div className="d-flex justify-content-center flex-wrap gap-3">
+                            <a href={getApiUrl('/static/files/cv.pdf')} target="_blank" rel="noopener noreferrer" className="btn-fuyu btn-premium">
                                 <i className="fas fa-file-download me-2"></i> Reporte Profesional (CV)
+                            </a>
+                            <a href="https://wa.me/593939008880" target="_blank" rel="noopener noreferrer" className="btn-fuyu btn-whatsapp text-decoration-none">
+                                <i className="fab fa-whatsapp me-2 fs-4"></i> WhatsApp
+                            </a>
+                            <a href="mailto:wladimireder@gmail.com" className="btn-fuyu btn-email text-decoration-none">
+                                <i className="far fa-envelope me-2 fs-5"></i> Contactar por Email
                             </a>
                         </div>
                     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
+import { getApiUrl } from '../api/config';
 
 function ProjectDetail() {
     const { id } = useParams();
@@ -8,7 +9,7 @@ function ProjectDetail() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get(`http://127.0.0.1:8000/api/projects/${id}/`)
+        axios.get(getApiUrl(`/api/projects/${id}/`))
             .then(res => {
                 setProject(res.data);
                 setLoading(false);
@@ -28,75 +29,90 @@ function ProjectDetail() {
     return (
         <div className="container py-5">
             <div className="mb-4">
-                <Link to="/projects" className="text-decoration-none text-muted"><i className="fas fa-arrow-left me-2"></i>Volver al Portafolio</Link>
+                <Link to="/projects" className="text-decoration-none text-secondary">
+                    <i className="fas fa-arrow-left me-2"></i>Volver al Portafolio
+                </Link>
             </div>
 
-            <div className="row">
-                <div className="col-lg-8 mb-4">
-                    <h1 className="fw-bold text-dark mb-3">{project.title}</h1>
+            <div className="row g-4">
+                <div className="col-lg-8">
+                    <div className="glass-card p-5 h-100">
+                        <h1 className="fw-bold text-gradient mb-4">{project.title}</h1>
 
-                    <div className="mb-4 d-flex flex-wrap gap-2">
-                        {project.tags?.split(',').map((tag, idx) => (
-                            <span key={idx} className="badge bg-primary rounded-pill px-3 py-2 fw-normal">{tag.trim()}</span>
-                        ))}
-                    </div>
-
-                    {project.image && (
-                        <div className="mb-4 text-center">
-                            <img src={project.image.startsWith('http') ? project.image : `http://127.0.0.1:8000/media/${project.image.replace(/^\/?media\//, '').replace(/^\//, '')}`} alt={project.title} className="img-fluid rounded-4 shadow-sm" style={{ maxHeight: '400px', objectFit: 'contain', width: '100%' }} />
+                        <div className="mb-4 d-flex flex-wrap gap-2">
+                            {project.tags?.split(',').map((tag, idx) => (
+                                <span key={idx} className="badge-tech px-3 py-2">{tag.trim()}</span>
+                            ))}
                         </div>
-                    )}
 
-                    <div className="card shadow-sm border-0 rounded-4 p-4 mb-4">
-                        <h4 className="fw-bold mb-3">Resumen del Proyecto</h4>
-                        <p className="text-muted" style={{ whiteSpace: 'pre-line', lineHeight: '1.8' }}>{project.description}</p>
+                        {project.image && (
+                            <div className="mb-5 text-center p-3 rounded-4" style={{ background: 'rgba(255,255,255,0.02)' }}>
+                                <img 
+                                    src={getApiUrl(project.image)} 
+                                    alt={project.title} 
+                                    className="img-fluid rounded-4 shadow-lg" 
+                                    style={{ maxHeight: '450px', objectFit: 'contain' }} 
+                                />
+                            </div>
+                        )}
+
+                        <h4 className="fw-bold mb-4">Resumen de Ingeniería</h4>
+                        <p className="text-secondary" style={{ whiteSpace: 'pre-line', lineHeight: '1.8', fontSize: '1.1rem' }}>
+                            {project.description}
+                        </p>
                     </div>
                 </div>
 
                 <div className="col-lg-4">
-                    <div className="card shadow-sm border-0 rounded-4 p-4 sticky-top" style={{ top: '100px' }}>
-                        <h5 className="fw-bold mb-4">Tecnologías</h5>
-                        <p className="text-muted border-bottom pb-4 mb-4">{project.tools}</p>
+                    <div className="glass-card p-4 sticky-top" style={{ top: '100px' }}>
+                        <h5 className="fw-bold mb-4 text-gradient">Stack Tecnológico</h5>
+                        <div className="mb-5">
+                            <p className="text-secondary small mb-0">{project.tools}</p>
+                        </div>
 
-                        <h5 className="fw-bold mb-3">Acciones</h5>
+                        <h5 className="fw-bold mb-4 text-gradient">Acciones y Recursos</h5>
                         <div className="d-grid gap-3">
                             {project.github_link && (
-                                <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="btn btn-outline-dark fw-bold py-2 rounded-3">
-                                    <i className="fab fa-github me-2"></i>Ver Código
+                                <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="btn-premium text-center">
+                                    <i className="fab fa-github me-2"></i>Explorar Repositorio
                                 </a>
                             )}
 
                             {project.demo_link && (
-                                <a href={project.demo_link} target="_blank" rel="noopener noreferrer" className="btn btn-primary fw-bold py-2 rounded-3">
-                                    <i className="fas fa-external-link-alt me-2"></i>Abrir Demo
+                                <a href={project.demo_link} target="_blank" rel="noopener noreferrer" className="btn-premium-outline text-center py-2">
+                                    <i className="fas fa-external-link-alt me-2"></i>Ver Demo Online
                                 </a>
                             )}
                         </div>
 
-                        {datasets.length > 0 && (
-                            <>
-                                <h5 className="fw-bold mb-3 mt-4">Datasets CSV</h5>
-                                <div className="d-grid gap-2">
-                                    {datasets.map(ds => (
-                                        <a key={ds.id} href={`http://127.0.0.1:8000/media/${ds.file?.replace(/^\/?media\//, '').replace(/^\//, '')}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline-success fw-bold py-2 rounded-3 text-start">
-                                            <i className="fas fa-file-csv me-2"></i>{ds.name}
-                                        </a>
-                                    ))}
-                                </div>
-                            </>
-                        )}
+                        {(datasets.length > 0 || docs.length > 0) && (
+                            <div className="mt-5 pt-4 border-top border-white border-opacity-10">
+                                {datasets.length > 0 && (
+                                    <>
+                                        <h6 className="fw-bold mb-3 small text-uppercase opacity-50">Datasets</h6>
+                                        <div className="d-grid gap-2 mb-4">
+                                            {datasets.map(ds => (
+                                                <a key={ds.id} href={getApiUrl(ds.file)} target="_blank" rel="noopener noreferrer" className="text-decoration-none text-secondary small p-2 rounded hover-bg-white-5">
+                                                    <i className="fas fa-file-csv me-2 text-success"></i>{ds.name}
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
 
-                        {docs.length > 0 && (
-                            <>
-                                <h5 className="fw-bold mb-3 mt-4">Documentos</h5>
-                                <div className="d-grid gap-2">
-                                    {docs.map(doc => (
-                                        <a key={doc.id} href={`http://127.0.0.1:8000/media/${doc.file?.replace(/^\/?media\//, '').replace(/^\//, '')}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline-info fw-bold py-2 rounded-3 text-start">
-                                            <i className="fas fa-file-pdf me-2"></i>{doc.name}
-                                        </a>
-                                    ))}
-                                </div>
-                            </>
+                                {docs.length > 0 && (
+                                    <>
+                                        <h6 className="fw-bold mb-3 small text-uppercase opacity-50">Documentación</h6>
+                                        <div className="d-grid gap-2">
+                                            {docs.map(doc => (
+                                                <a key={doc.id} href={getApiUrl(doc.file)} target="_blank" rel="noopener noreferrer" className="text-decoration-none text-secondary small p-2 rounded hover-bg-white-5">
+                                                    <i className="fas fa-file-pdf me-2 text-danger"></i>{doc.name}
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
+                            </div>
                         )}
                     </div>
                 </div>
