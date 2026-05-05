@@ -6,13 +6,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ==========================================
 # SEGURIDAD CENTRAL
 # ==========================================
-# En producción (Render), la variable RENDER='true' activa el modo seguro.
-# En local, DEBUG=True por defecto (sin esa variable).
 RENDER_ENV = os.getenv('RENDER', 'false').lower() == 'true'
-
 DEBUG = not RENDER_ENV
 
-# SECRET_KEY: en producción DEBE estar en variable de entorno
 _default_secret = 'django-insecure-a1=7h)xovwi4k@-7n74q0qd8eqap5y#2dy60cpk=ahnrf-#i1p'
 SECRET_KEY = os.environ.get('SECRET_KEY', _default_secret if DEBUG else None)
 if not SECRET_KEY:
@@ -25,7 +21,6 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     os.getenv('RENDER_EXTERNAL_HOSTNAME', ''),
 ]
-# Filtra vacíos
 ALLOWED_HOSTS = [h for h in ALLOWED_HOSTS if h]
 
 INSTALLED_APPS = [
@@ -34,7 +29,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'cloudinary_storage', # Cloudinary Storage
     'django.contrib.staticfiles',
+    'cloudinary',         # Cloudinary SDK
     'rest_framework',
     'corsheaders',
     'main',
@@ -82,8 +79,6 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-# Para producción con PostgreSQL, define estas variables de entorno en Render:
-# DB_ENGINE, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT
 _db_engine = os.getenv('DB_ENGINE')
 if _db_engine:
     DATABASES['default'] = {
@@ -117,17 +112,26 @@ if os.path.exists(_static_src):
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+# Configuración de Media (Cloudinary en producción)
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+if not DEBUG:
+    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
+        'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
+        'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
+    }
+else:
+    MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ==========================================
-# SEGURIDAD EN PRODUCCIÓN (solo si RENDER=true)
+# SEGURIDAD EN PRODUCCIÓN
 # ==========================================
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
-    SECURE_HSTS_SECONDS = 31536000          # 1 año
+    SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
     SESSION_COOKIE_SECURE = True
@@ -139,7 +143,7 @@ if not DEBUG:
 # ==========================================
 # CORS & DRF
 # ==========================================
-CORS_ALLOW_ALL_ORIGINS = True  # Activamos esto temporalmente para asegurar la conexión
+CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {
