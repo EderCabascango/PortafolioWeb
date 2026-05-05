@@ -6,7 +6,8 @@ from .models import Project
 # =======================================
 # VARIABLES DE REDIRECCIÓN
 # =======================================
-VITE_URL = "http://localhost:5174"
+import os
+VITE_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
 def home(request):
     return redirect(VITE_URL)

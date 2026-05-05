@@ -3,9 +3,7 @@ from main.api import views as api_views
 from main import views as main_views 
 
 urlpatterns = [
-    # Rutas originales de Machine Learning
-    path("predict_lstm/", api_views.predict_lstm, name="predict_lstm"),
-    path("predict_csv/", api_views.predict_csv, name="predict_csv"),
+    # Estado del servidor
     path("health/", main_views.health_check, name="health_check"),
 
     # Rutas para el Frontend en React (API REST)
