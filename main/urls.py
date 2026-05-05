@@ -1,13 +1,8 @@
 from django.urls import path, include
 from . import views
-from main.api.views import predict_lstm, predict_csv
-
 from django.views.generic import RedirectView
 import os
-
-# En desarrollo, redirigimos todo al puerto de Vite (5174)
-# En producción (Render), esto se manejaría de otra forma o sirviendo el build
-VITE_URL = "http://localhost:5174"
+VITE_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
 urlpatterns = [
     # Redirecciones al Frontend (Vite)
