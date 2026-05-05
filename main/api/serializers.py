@@ -9,8 +9,9 @@ BACKEND_URL = os.getenv('BACKEND_URL', 'https://fuyu-backend.onrender.com')
 def build_absolute_url(field_value):
     """
     Convierte cualquier valor de campo de archivo en una URL absoluta.
-    - Si ya es una URL completa (Cloudinary, http...) la devuelve tal cual.
-    - Si es una ruta relativa, construye la URL completa apuntando al backend.
+    - Si ya es URL completa (Cloudinary / https), la devuelve tal cual.
+    - Si es project_images/foo.png → mapea a /static/images/foo.png (donde SÍ existen).
+    - Si es otra ruta relativa, construye URL /media/ del backend.
     - Si es None o vacío, devuelve None.
     """
     if not field_value:
@@ -20,22 +21,38 @@ def build_absolute_url(field_value):
     if hasattr(field_value, 'url'):
         try:
             url = field_value.url
-            # Si ya es URL completa (Cloudinary devuelve https://), devolver tal cual
             if url.startswith('http'):
-                return url
-            # Si es relativa, construir URL absoluta del backend
-            return f"{BACKEND_URL}{url}"
+                return url  # Cloudinary URL completa → devolver tal cual
+            # Es una ruta relativa /media/project_images/foo.png
+            # Mapear a /static/images/foo.png donde los archivos SÍ están
+            return _remap_media_to_static(url)
         except Exception:
             return None
 
-    # Si es string directo
     val = str(field_value)
     if not val:
         return None
     if val.startswith('http'):
         return val
-    # Ruta relativa → construir URL media del backend
-    clean = val.lstrip('/')
+    return _remap_media_to_static(val)
+
+
+def _remap_media_to_static(path):
+    """
+    Las imágenes de proyectos están en main/static/images/ (servidas como /static/images/).
+    La BD las referencia como project_images/foo.png (ruta de /media/).
+    Este método hace la traducción para que el frontend pueda cargarlas.
+    """
+    import re
+    # Normalizar: quitar /media/ o media/ del inicio
+    clean = re.sub(r'^/?media/', '', path).lstrip('/')
+
+    # project_images/foo.png → /static/images/foo.png
+    if clean.startswith('project_images/'):
+        filename = clean.replace('project_images/', '', 1)
+        return f"{BACKEND_URL}/static/images/{filename}"
+
+    # book_covers/, certifications/ → /media/ (Cloudinary los manejará en el futuro)
     return f"{BACKEND_URL}/media/{clean}"
 
 
