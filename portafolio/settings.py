@@ -109,6 +109,10 @@ if _static_src.exists():
 # WhiteNoiseStorage sirve los archivos estáticos incluyendo el admin de Django
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
+# CLAVE: Sirve archivos desde STATICFILES_DIRS directamente sin necesitar collectstatic
+# Esto arregla el problema de /static/ devolviendo 302 en Render
+WHITENOISE_USE_FINDERS = True
+
 # ==========================================
 # MEDIA - Cloudinary en producción
 # ==========================================
