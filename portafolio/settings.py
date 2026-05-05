@@ -106,8 +106,8 @@ _static_src = BASE_DIR / 'main' / 'static'
 if _static_src.exists():
     STATICFILES_DIRS = [_static_src]
 
-# CompressedManifest para que el admin de Django cargue sus CSS/JS correctamente
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# WhiteNoiseStorage sirve los archivos estáticos incluyendo el admin de Django
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 # ==========================================
 # MEDIA - Cloudinary en producción
