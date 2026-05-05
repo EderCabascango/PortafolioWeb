@@ -7,12 +7,18 @@ class Project(models.Model):
     description = models.TextField()
     tools = models.CharField(max_length=200)
     github_link = models.URLField(blank=True, null=True)
-    demo_link = models.URLField(blank=True, null=True)  # para ver la demo online
-    
-    # ✅ Cambiado a ImageField para permitir subida desde el administrador
+    demo_link = models.URLField(blank=True, null=True)
+
+    # ImageField para subir desde el admin (va a Cloudinary en producción)
     image = models.ImageField(upload_to='project_images/', blank=True, null=True)
-    
-    tags = models.CharField(max_length=200, blank=True, null=True)  # filtros por tecnología
+    # URL alternativa: pega aquí un link de GitHub raw, imgur, etc. como respaldo
+    image_url = models.URLField(
+        blank=True, null=True,
+        verbose_name="URL externa de imagen (respaldo)",
+        help_text="Si no sube imagen, pega aquí una URL directa (GitHub raw, imgur, Cloudinary, etc.)"
+    )
+
+    tags = models.CharField(max_length=200, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     has_demo = models.BooleanField(default=False, verbose_name="¿Mostrar demo interactiva?")
@@ -20,6 +26,17 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_image_url(self):
+        """Devuelve la URL de la imagen: primero ImageField (Cloudinary), luego image_url, luego None."""
+        if self.image:
+            try:
+                return self.image.url
+            except Exception:
+                pass
+        if self.image_url:
+            return self.image_url
+        return None
 
 
 class Resource(models.Model):
