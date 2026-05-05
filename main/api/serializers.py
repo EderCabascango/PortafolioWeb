@@ -1,6 +1,43 @@
 from rest_framework import serializers
 from main.models import Project, Resource, BlogPost, Book, Certification, CertUnit, CertSlide, CertFlashcard
-import cloudinary
+import os
+
+# URL base del backend para construir URLs absolutas de archivos legacy
+BACKEND_URL = os.getenv('BACKEND_URL', 'https://fuyu-backend.onrender.com')
+
+
+def build_absolute_url(field_value):
+    """
+    Convierte cualquier valor de campo de archivo en una URL absoluta.
+    - Si ya es una URL completa (Cloudinary, http...) la devuelve tal cual.
+    - Si es una ruta relativa, construye la URL completa apuntando al backend.
+    - Si es None o vacío, devuelve None.
+    """
+    if not field_value:
+        return None
+
+    # Si tiene atributo .url (FileField/ImageField de Django), úsalo
+    if hasattr(field_value, 'url'):
+        try:
+            url = field_value.url
+            # Si ya es URL completa (Cloudinary devuelve https://), devolver tal cual
+            if url.startswith('http'):
+                return url
+            # Si es relativa, construir URL absoluta del backend
+            return f"{BACKEND_URL}{url}"
+        except Exception:
+            return None
+
+    # Si es string directo
+    val = str(field_value)
+    if not val:
+        return None
+    if val.startswith('http'):
+        return val
+    # Ruta relativa → construir URL media del backend
+    clean = val.lstrip('/')
+    return f"{BACKEND_URL}/media/{clean}"
+
 
 class ResourceSerializer(serializers.ModelSerializer):
     file = serializers.SerializerMethodField()
@@ -10,13 +47,7 @@ class ResourceSerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'file', 'resource_type', 'uploaded_at']
 
     def get_file(self, obj):
-        return self._resolve_url(obj.file)
-
-    def _resolve_url(self, field):
-        if not field:
-            return None
-        url = field.url if hasattr(field, 'url') else str(field)
-        return url
+        return build_absolute_url(obj.file)
 
 
 class ProjectSerializer(serializers.ModelSerializer):
@@ -25,10 +56,19 @@ class ProjectSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Project
-        fields = ['id', 'title', 'description', 'tools', 'github_link', 'demo_link', 'image', 'tags', 'created_at', 'has_demo', 'api_url', 'resources']
+        fields = ['id', 'title', 'description', 'tools', 'github_link', 'demo_link',
+                  'image', 'tags', 'created_at', 'has_demo', 'api_url', 'resources']
 
     def get_image(self, obj):
-        return obj.get_image_url()
+        # Primero: usa el campo image (Cloudinary en producción)
+        if obj.image:
+            result = build_absolute_url(obj.image)
+            if result:
+                return result
+        # Segundo: usa el campo image_url (URL directa externa)
+        if obj.image_url:
+            return obj.image_url
+        return None
 
 
 class BlogPostSerializer(serializers.ModelSerializer):
@@ -47,28 +87,13 @@ class BookSerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'author', 'cover', 'summary_md', 'pdf_file', 'epub_file', 'created_at']
 
     def get_cover(self, obj):
-        if not obj.cover:
-            return None
-        try:
-            return obj.cover.url
-        except Exception:
-            return None
+        return build_absolute_url(obj.cover)
 
     def get_pdf_file(self, obj):
-        if not obj.pdf_file:
-            return None
-        try:
-            return obj.pdf_file.url
-        except Exception:
-            return None
+        return build_absolute_url(obj.pdf_file)
 
     def get_epub_file(self, obj):
-        if not obj.epub_file:
-            return None
-        try:
-            return obj.epub_file.url
-        except Exception:
-            return None
+        return build_absolute_url(obj.epub_file)
 
 
 class CertFlashcardSerializer(serializers.ModelSerializer):
@@ -85,12 +110,7 @@ class CertSlideSerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'pdf_file', 'order']
 
     def get_pdf_file(self, obj):
-        if not obj.pdf_file:
-            return None
-        try:
-            return obj.pdf_file.url
-        except Exception:
-            return None
+        return build_absolute_url(obj.pdf_file)
 
 
 class CertUnitSerializer(serializers.ModelSerializer):
@@ -111,9 +131,4 @@ class CertificationSerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'description', 'image', 'created_at', 'units']
 
     def get_image(self, obj):
-        if not obj.image:
-            return None
-        try:
-            return obj.image.url
-        except Exception:
-            return None
+        return build_absolute_url(obj.image)

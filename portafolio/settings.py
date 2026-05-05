@@ -14,7 +14,6 @@ SECRET_KEY = os.environ.get('SECRET_KEY', _default_secret if DEBUG else None)
 if not SECRET_KEY:
     raise ValueError("La variable SECRET_KEY no está definida en el entorno de producción.")
 
-# Permitimos todo temporalmente para debuggear
 ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
@@ -23,9 +22,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'cloudinary_storage', 
+    'cloudinary_storage',
     'django.contrib.staticfiles',
-    'cloudinary',         
+    'cloudinary',
     'rest_framework',
     'corsheaders',
     'main',
@@ -33,7 +32,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware', # Debe ir después de SecurityMiddleware
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -73,22 +72,17 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-_db_url = os.getenv('DATABASE_URL') # Render suele dar DATABASE_URL
-if _db_url:
-    import dj_database_url
-    DATABASES['default'] = dj_database_url.config(conn_max_age=600, ssl_require=True)
-else:
-    # Intento con tus variables anteriores
-    _db_engine = os.getenv('DB_ENGINE')
-    if _db_engine:
-        DATABASES['default'] = {
-            'ENGINE': _db_engine,
-            'NAME': os.getenv('DB_NAME', 'portafolio_db'),
-            'USER': os.getenv('DB_USER', 'wladi'),
-            'PASSWORD': os.getenv('DB_PASSWORD', ''),
-            'HOST': os.getenv('DB_HOST', 'db'),
-            'PORT': os.getenv('DB_PORT', '5432'),
-        }
+
+_db_engine = os.getenv('DB_ENGINE')
+if _db_engine:
+    DATABASES['default'] = {
+        'ENGINE': _db_engine,
+        'NAME': os.getenv('DB_NAME', 'portafolio_db'),
+        'USER': os.getenv('DB_USER', 'wladi'),
+        'PASSWORD': os.getenv('DB_PASSWORD', ''),
+        'HOST': os.getenv('DB_HOST', 'db'),
+        'PORT': os.getenv('DB_PORT', '5432'),
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -103,17 +97,23 @@ USE_I18N = True
 USE_TZ = True
 
 # ==========================================
-# ARCHIVOS ESTÁTICOS Y MEDIA
+# ARCHIVOS ESTÁTICOS
 # ==========================================
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_DIRS = [BASE_DIR / 'main' / 'static']
 
-# Usamos una configuración de WhiteNoise más simple para evitar problemas de manifest
-STATICFILES_STORAGE = 'whitenoise.storage.StaticFilesStorage'
+_static_src = BASE_DIR / 'main' / 'static'
+if _static_src.exists():
+    STATICFILES_DIRS = [_static_src]
 
-# Configuración de Media (Cloudinary en producción)
+# CompressedManifest para que el admin de Django cargue sus CSS/JS correctamente
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# ==========================================
+# MEDIA - Cloudinary en producción
+# ==========================================
 MEDIA_URL = '/media/'
+
 if not DEBUG:
     DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
     CLOUDINARY_STORAGE = {
@@ -127,10 +127,10 @@ else:
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ==========================================
-# SEGURIDAD EN PRODUCCIÓN (Relajada para Debug)
+# SEGURIDAD EN PRODUCCIÓN
 # ==========================================
 if not DEBUG:
-    SECURE_SSL_REDIRECT = False # Desactivado temporalmente para evitar loops
+    SECURE_SSL_REDIRECT = False  # Render maneja HTTPS a nivel de proxy
     SECURE_BROWSER_XSS_FILTER = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
 
@@ -139,7 +139,6 @@ if not DEBUG:
 # ==========================================
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOW_HEADERS = ['*']
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
