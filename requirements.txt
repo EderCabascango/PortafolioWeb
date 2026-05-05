@@ -8,3 +8,4 @@ psycopg2-binary
 Pillow
 cloudinary
 django-cloudinary-storage
+dj-database-url
