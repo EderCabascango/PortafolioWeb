@@ -141,7 +141,8 @@ if DEBUG:
     CORS_ALLOW_ALL_ORIGINS = True
 else:
     CORS_ALLOWED_ORIGINS = [
-        os.getenv('FRONTEND_URL', 'https://wladimircabascango.onrender.com'),
+        os.getenv('FRONTEND_URL', 'https://portafolio-web-five-red.vercel.app'),
+        'https://portafolio-web-five-red.vercel.app',
     ]
 
 REST_FRAMEWORK = {
