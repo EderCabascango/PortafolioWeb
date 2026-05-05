@@ -13,12 +13,15 @@ email = 'wladimireder@gmail.com'
 # Contraseña segura para el despliegue
 password = 'FuyuAdmin2026!'
 
-def create_admin():
-    if not User.objects.filter(username=username).exists():
-        User.objects.create_superuser(username, email, password)
-        print(f"✅ Superusuario '{username}' creado exitosamente.")
-    else:
-        print(f"ℹ️ El usuario '{username}' ya existe.")
+# Forzamos la creación o actualización del password
+user, created = User.objects.get_or_create(username=username)
+user.set_password(password)
+user.is_superuser = True
+user.is_staff = True
+user.email = email
+user.save()
 
-if __name__ == "__main__":
-    create_admin()
+if created:
+    print(f"✅ Superusuario '{username}' creado exitosamente.")
+else:
+    print(f"🔄 Contraseña y permisos de '{username}' actualizados.")
