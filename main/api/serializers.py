@@ -51,8 +51,18 @@ def _remap_media_to_static(path):
     if clean.startswith('project_images/'):
         filename = clean.replace('project_images/', '', 1)
         return f"{BACKEND_URL}/static/images/{filename}"
+        
+    # book_covers/foo.png → /static/images/foo.png
+    if clean.startswith('book_covers/'):
+        filename = clean.replace('book_covers/', '', 1)
+        return f"{BACKEND_URL}/static/images/{filename}"
+        
+    # book_files/foo.pdf → /static/files/foo.pdf
+    if clean.startswith('book_files/'):
+        filename = clean.replace('book_files/', '', 1)
+        return f"{BACKEND_URL}/static/files/{filename}"
 
-    # book_covers/, certifications/ → /media/ (Cloudinary los manejará en el futuro)
+    # certifications/ → /media/ (Cloudinary los manejará en el futuro)
     return f"{BACKEND_URL}/media/{clean}"
 
 
