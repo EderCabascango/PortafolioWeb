@@ -50,7 +50,7 @@ function Books() {
                                     {(book.pdf_file || book.epub_file) && (
                                         <div className="d-flex gap-2">
                                             {book.pdf_file && (
-                                                <a href={`http://127.0.0.1:8000/media/${book.pdf_file.replace(/^\/?media\//, '').replace(/^\//, '')}`} target="_blank" rel="noopener noreferrer" className="btn-premium-outline px-3 py-2" title="PDF">
+                                                <a href={getApiUrl(book.pdf_file)} target="_blank" rel="noopener noreferrer" className="btn-premium-outline px-3 py-2" title="PDF">
                                                     <i className="fas fa-file-pdf"></i>
                                                 </a>
                                             )}

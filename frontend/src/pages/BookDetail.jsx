@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
+import { getApiUrl } from '../api/config';
 
 function BookDetail() {
     const { id } = useParams();
@@ -9,7 +10,7 @@ function BookDetail() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get(`http://127.0.0.1:8000/api/books/${id}/`)
+        axios.get(getApiUrl(`/api/books/${id}/`))
             .then(res => {
                 setBook(res.data);
                 setLoading(false);
@@ -23,7 +24,7 @@ function BookDetail() {
     if (loading) return <div className="text-center py-5"><div className="spinner-border text-primary" role="status"></div></div>;
     if (!book) return <div className="text-center py-5 text-muted"><h4>Libro no encontrado.</h4></div>;
 
-    const resolveUrl = (path) => path?.startsWith('http') ? path : `http://127.0.0.1:8000/media/${path?.replace(/^\/?media\//, '').replace(/^\//, '')}`;
+    const resolveUrl = (path) => getApiUrl(path);
 
     return (
         <div className="container py-5">

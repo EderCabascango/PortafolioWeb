@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { getApiUrl } from '../api/config';
 
 function Blog() {
     const [blogs, setBlogs] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('http://127.0.0.1:8000/api/blogs/')
+        axios.get(getApiUrl('/api/blogs/'))
             .then(res => {
                 setBlogs(res.data);
                 setLoading(false);

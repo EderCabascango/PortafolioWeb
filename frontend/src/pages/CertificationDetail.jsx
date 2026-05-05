@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
+import { getApiUrl } from '../api/config';
 import '../flashcards.css'; // Let's make sure this exists
 
 function CertificationDetail() {
@@ -13,7 +14,7 @@ function CertificationDetail() {
     const [isFlipped, setIsFlipped] = useState({});
 
     useEffect(() => {
-        axios.get(`http://127.0.0.1:8000/api/certifications/${id}/`)
+        axios.get(getApiUrl(`/api/certifications/${id}/`))
             .then(res => {
                 setCert(res.data);
 
@@ -151,7 +152,7 @@ function CertificationDetail() {
                                             <h6 className="fw-bold mb-3"><i className="fas fa-file-pdf text-danger me-2"></i> Material Descargable</h6>
                                             <div className="list-group list-group-flush">
                                                 {unit.slides.map(slide => (
-                                                    <a href={`http://127.0.0.1:8000${slide.pdf_file}`} target="_blank" rel="noopener noreferrer" className="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" key={slide.id}>
+                                                    <a href={getApiUrl(slide.pdf_file)} target="_blank" rel="noopener noreferrer" className="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0" key={slide.id}>
                                                         <div>
                                                             <h6 className="mb-1 text-dark fw-bold">{slide.title}</h6>
                                                             <small className="text-muted">Diapositivas de la unidad</small>
