@@ -19,11 +19,13 @@ if not SECRET_KEY:
     raise ValueError("La variable SECRET_KEY no está definida en el entorno de producción.")
 
 ALLOWED_HOSTS = [
-    os.getenv('RENDER_EXTERNAL_HOSTNAME', ''),
+    'fuyu-backend.onrender.com',
+    'wladimircabascango.onrender.com',
     'localhost',
     '127.0.0.1',
+    os.getenv('RENDER_EXTERNAL_HOSTNAME', ''),
 ]
-# Filtra vacíos por si RENDER_EXTERNAL_HOSTNAME no está definida localmente
+# Filtra vacíos
 ALLOWED_HOSTS = [h for h in ALLOWED_HOSTS if h]
 
 INSTALLED_APPS = [
@@ -137,13 +139,8 @@ if not DEBUG:
 # ==========================================
 # CORS & DRF
 # ==========================================
-if DEBUG:
-    CORS_ALLOW_ALL_ORIGINS = True
-else:
-    CORS_ALLOWED_ORIGINS = [
-        os.getenv('FRONTEND_URL', 'https://portafolio-web-five-red.vercel.app'),
-        'https://portafolio-web-five-red.vercel.app',
-    ]
+CORS_ALLOW_ALL_ORIGINS = True  # Activamos esto temporalmente para asegurar la conexión
+CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
