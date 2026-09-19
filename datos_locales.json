@@ -9,6 +9,7 @@
     "github_link": "https://github.com/EderCabascango/Churning-Clientes",
     "demo_link": null,
     "image": "project_images/Churning_Clientes2.png",
+    "image_url": null,
     "tags": "Python, Scikit-Learn, Pandas, Django REST, Flutter, Matplotlib, Seaborn.",
     "created_at": "2025-10-11T01:17:29.928Z",
     "updated_at": "2025-10-11T01:39:21.248Z",
@@ -26,6 +27,7 @@
     "github_link": "https://github.com/EderCabascango/Accidentes_Cerebro_Vasculares",
     "demo_link": null,
     "image": "project_images/Stroke2.png",
+    "image_url": null,
     "tags": "Python, Scikit-Learn, Pandas, Django REST, Flutter, Matplotlib, Seaborn.",
     "created_at": "2025-10-11T02:24:48.191Z",
     "updated_at": "2025-10-11T02:25:44.062Z",
@@ -43,6 +45,7 @@
     "github_link": "https://github.com/EderCabascango/Forecasting_Ventas_M5",
     "demo_link": null,
     "image": "project_images/LSTM_M5.png",
+    "image_url": null,
     "tags": "Machine Learning, Deep Learning, Forecasting, LSTM, Time Series, PyTorch, M5 Dataset, XGBoost",
     "created_at": "2025-10-14T00:11:17.892Z",
     "updated_at": "2025-10-14T23:13:06.767Z",
@@ -60,6 +63,7 @@
     "github_link": "https://github.com/EderCabascango/FuyuApp.git",
     "demo_link": "https://portafolioweb-i6ft.onrender.com",
     "image": "project_images/Logo_new.png",
+    "image_url": null,
     "tags": "Marketplace, MLOps, Forecasting, Floricultura, PyTorch, Django, Startup",
     "created_at": "2025-10-17T02:19:32.405Z",
     "updated_at": "2025-10-17T02:45:32.529Z",
@@ -77,6 +81,7 @@
     "github_link": "https://github.com/EderCabascango/Running_strava",
     "demo_link": null,
     "image": "project_images/Strava1.png",
+    "image_url": null,
     "tags": "Python, Pandas, Scikit-learn, XGBoost, Seaborn, Matplotlib, Joblib, Jupyter Notebook",
     "created_at": "2025-10-21T04:46:25.882Z",
     "updated_at": "2025-10-21T04:46:25.882Z",
@@ -89,14 +94,15 @@
   "pk": 7,
   "fields": {
     "title": "RoseFlow AI - E2E Logistics Platform",
-    "description": "Plataforma E2E de IA para el sector florícola. Integra Visión Artificial (conteo/clase), LLMs para ingesta documental y optimización de rutas con OR-Tools. Incluye un asistente experto RAG con PGVector para normativas fitosanitarias. Optimiza la cadena de suministro y exportación en Cayambe bajo arquitectura MLOps escalable.",
+    "description": "Plataforma industrial de IA para el sector florícola. Integra Computer Vision para clasificación de exportación, LLMs para ingesta documental y optimización de rutas con Google OR-Tools. Desplegada en Azure.",
     "tools": "Python, YOLOv8, LangChain, OR-Tools, Azure",
     "github_link": "https://github.com/EderCabascango/roseflow-ai",
     "demo_link": null,
     "image": "project_images/f40f4df3-7e8f-4e1c-92a8-0be6656527e4_47PdrRA.jpg",
+    "image_url": null,
     "tags": "MLOps, Computer Vision, Optimization, Azure",
     "created_at": "2026-04-18T05:20:56.081Z",
-    "updated_at": "2026-05-05T03:51:47.702Z",
+    "updated_at": "2026-09-19T19:50:23.805Z",
     "has_demo": false,
     "api_url": null
   }
@@ -106,14 +112,15 @@
   "pk": 8,
   "fields": {
     "title": "Fuyu Enterprise RAG",
-    "description": "Sistema de nivel empresarial basado en Azure AI Search y GPT-4o. Incluye búsqueda híbrida, observabilidad total con Application Insights e IaC con Bicep. Evaluador integrado de relevancia y fidelidad (LLM-as-a-judge). Diseñado para gestión de conocimiento MLOps.",
+    "description": "Sistema de Retrieval Augmented Generation (RAG) para análisis de documentos corporativos. Implementado con ChromaDB y OpenRouter para orquestación de modelos LLM avanzados con contexto dinámico.",
     "tools": "Python, ChromaDB, OpenRouter, LangChain, RAG",
     "github_link": "https://github.com/EderCabascango/fuyu-enterprise-rag",
     "demo_link": null,
     "image": "project_images/LogoFuyuApp_slogan.png",
+    "image_url": null,
     "tags": "NLP, RAG, LangChain, LLM",
     "created_at": "2026-04-18T05:20:56.100Z",
-    "updated_at": "2026-05-05T03:51:35.145Z",
+    "updated_at": "2026-09-19T19:50:23.818Z",
     "has_demo": false,
     "api_url": null
   }
@@ -156,12 +163,78 @@
 },
 {
   "model": "main.certification",
-  "pk": 2,
+  "pk": 3,
   "fields": {
     "title": "Microsoft Certified: Azure Data Scientist Associate (DP-100)",
     "description": "Esta certificación mide tu capacidad para aplicar la ciencia de datos y el aprendizaje automático para implementar y ejecutar cargas de trabajo de aprendizaje automático en Azure.",
     "image": "",
-    "created_at": "2026-05-04T21:38:28.549Z"
+    "created_at": "2026-09-19T19:50:25.263Z"
+  }
+},
+{
+  "model": "main.certunit",
+  "pk": 1,
+  "fields": {
+    "certification": 3,
+    "name": "Unidad 1",
+    "title": "Diseñar y preparar una solución de aprendizaje automático",
+    "summary": "En esta unidad introductoria exploraremos el entorno del Workspace de Azure Machine Learning. Revisaremos cómo configurar el cómputo y crear conexiones a los almacenes de datos básicos para empezar a interactuar de manera segura.",
+    "video_url": "https://www.youtube.com/embed/zpOULjyy-n8",
+    "flashcards_csv": "",
+    "order": 1
+  }
+},
+{
+  "model": "main.certunit",
+  "pk": 2,
+  "fields": {
+    "certification": 3,
+    "name": "Unidad 2",
+    "title": "Exploración de datos y aprovisionamiento",
+    "summary": "Aprenderemos cómo registrar, manejar y realizar análisis exploratorio de datos utilizando la integración de Azure ML con Pandas. Adicionalmente conectaremos flujos de Spark para procesar grandes bases de datos.",
+    "video_url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "flashcards_csv": "",
+    "order": 2
+  }
+},
+{
+  "model": "main.certflashcard",
+  "pk": 1,
+  "fields": {
+    "unit": 1,
+    "question": "¿Qué es Azure Machine Learning Workspace?",
+    "answer": "Es el recurso de nivel superior para Azure Machine Learning, proporcionando un lugar centralizado para trabajar con todos los artefactos.",
+    "order": 1
+  }
+},
+{
+  "model": "main.certflashcard",
+  "pk": 4,
+  "fields": {
+    "unit": 2,
+    "question": "¿Qué ventaja tienen los Datasets sobre los Datastores tradicionales?",
+    "answer": "Brindan materialización, versionamiento y simplifican el flujo de CI/CD para entrenamientos y re-entrenamientos tabulares.",
+    "order": 1
+  }
+},
+{
+  "model": "main.certflashcard",
+  "pk": 2,
+  "fields": {
+    "unit": 1,
+    "question": "¿Qué tipo de clúster se usa típicamente para entrenar modelos en AML?",
+    "answer": "Compute Clusters.",
+    "order": 2
+  }
+},
+{
+  "model": "main.certflashcard",
+  "pk": 3,
+  "fields": {
+    "unit": 1,
+    "question": "¿Qué es un datastore en AML?",
+    "answer": "Es una referencia a una cuenta de almacenamiento subyacente que guarda la información de conexión.",
+    "order": 3
   }
 }
 ]

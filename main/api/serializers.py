@@ -39,9 +39,10 @@ def build_absolute_url(field_value):
 
 def _remap_media_to_static(path):
     """
-    Las imágenes de proyectos están en main/static/images/ (servidas como /static/images/).
-    La BD las referencia como project_images/foo.png (ruta de /media/).
-    Este método hace la traducción para que el frontend pueda cargarlas.
+    Las imágenes de proyectos y libros están en static/images/ y static/files/.
+    La BD las referencia como project_images/foo.png o book_covers/foo.png.
+    Este método normaliza a rutas relativas (/static/... o /media/...) para que el frontend
+    pueda resolverlas directamente desde el CDN de Vercel o la API de Django.
     """
     import re
     # Normalizar: quitar /media/ o media/ del inicio
@@ -50,20 +51,20 @@ def _remap_media_to_static(path):
     # project_images/foo.png → /static/images/foo.png
     if clean.startswith('project_images/'):
         filename = clean.replace('project_images/', '', 1)
-        return f"{BACKEND_URL}/static/images/{filename}"
+        return f"/static/images/{filename}"
         
     # book_covers/foo.png → /static/images/foo.png
     if clean.startswith('book_covers/'):
         filename = clean.replace('book_covers/', '', 1)
-        return f"{BACKEND_URL}/static/images/{filename}"
+        return f"/static/images/{filename}"
         
     # book_files/foo.pdf → /static/files/foo.pdf
     if clean.startswith('book_files/'):
         filename = clean.replace('book_files/', '', 1)
-        return f"{BACKEND_URL}/static/files/{filename}"
+        return f"/static/files/{filename}"
 
-    # certifications/ → /media/ (Cloudinary los manejará en el futuro)
-    return f"{BACKEND_URL}/media/{clean}"
+    # certifications/ u otros subidos → /media/...
+    return f"/media/{clean}"
 
 
 class ResourceSerializer(serializers.ModelSerializer):

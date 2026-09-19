@@ -1,14 +1,17 @@
 import { getApiUrl } from '../api/config';
 
 function CV() {
-    const cvUrl = getApiUrl('/static/files/cv.pdf');
+    const cvUrl = getApiUrl('/static/files/Wladimir_Cabascango_CV_DataScientist.pdf');
     
     return (
-        <div className="container py-4">
-            <div className="d-flex justify-content-between align-items-center mb-4 mt-2">
-                <h2 className="section-title mb-0"><i className="fas fa-file-pdf text-danger me-3"></i>Mi Curriculum Vitae</h2>
-                <a href={cvUrl} download="Wladimir_Cabascango_CV.pdf" className="btn-premium">
-                    <i className="fas fa-download me-2"></i> Descargar Localmente
+        <div className="container py-5">
+            <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 mt-2 gap-3">
+                <div>
+                    <span className="badge-tech mb-2">CURRICULUM VITAE</span>
+                    <h2 className="section-title mb-0">Mi Trayectoria <span className="text-gradient">Profesional</span></h2>
+                </div>
+                <a href={cvUrl} download="Wladimir_Cabascango_CV_DataScientist.pdf" className="btn-hero-accent">
+                    <i className="fas fa-download me-2"></i> Descargar CV (PDF)
                 </a>
             </div>
             <div className="glass-card w-100 p-2 overflow-hidden" style={{ height: '80vh' }}>

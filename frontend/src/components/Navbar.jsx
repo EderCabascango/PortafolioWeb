@@ -3,15 +3,15 @@ import { Link } from 'react-router-dom';
 function Navbar() {
     return (
         <nav className="navbar navbar-expand-lg sticky-top py-3" style={{ 
-            background: 'rgba(10, 12, 16, 0.8)', 
-            backdropFilter: 'blur(10px)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+            background: 'rgba(8, 9, 12, 0.85)', 
+            backdropFilter: 'blur(12px)',
+            borderBottom: '1px solid var(--border-color)',
             zIndex: 1000
         }}>
             <div className="container">
                 <Link className="navbar-brand fw-bold d-flex align-items-center text-white" to="/" style={{ letterSpacing: '-0.5px' }}>
-                    <div className="me-2 rounded-circle d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px', background: 'var(--accent-gradient)' }}>
-                        <i className="fas fa-code text-white small"></i>
+                    <div className="me-2 rounded-3 d-flex align-items-center justify-content-center" style={{ width: '32px', height: '32px', background: 'var(--accent-gradient)' }}>
+                        <i className="fas fa-terminal text-white small"></i>
                     </div>
                     <span>Wladimir <span className="text-gradient">Cabascango</span></span>
                 </Link>

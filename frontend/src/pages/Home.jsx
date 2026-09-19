@@ -5,15 +5,101 @@ import { getApiUrl } from '../api/config';
 
 function Home() {
     const [projects, setProjects] = useState([]);
-    const [books, setBooks] = useState([]);
     const [githubRepos, setGithubRepos] = useState([]);
     const [loading, setLoading] = useState(true);
 
     const GITHUB_USERNAME = "EderCabascango";
-    const SKILLS = [
-        "Python", "PyTorch", "TensorFlow", "Scikit-Learn", "Docker", "Kubernetes", 
-        "Azure", "GCP", "MLflow", "FastAPI", "Django", "OpenCV", "YOLO", "RAG", 
-        "OpenRouter", "Pandas", "SQL", "CI/CD", "Git"
+    const cvDownloadUrl = getApiUrl('/static/files/Wladimir_Cabascango_CV_DataScientist.pdf');
+
+    // Rich tech stack with real Devicon classes & custom icons
+    const SKILLS_LIST = [
+        { name: "Python", icon: "devicon-python-plain colored" },
+        { name: "PyTorch", icon: "devicon-pytorch-original colored" },
+        { name: "TensorFlow", icon: "devicon-tensorflow-original colored" },
+        { name: "Scikit-Learn", icon: "devicon-scikitlearn-plain colored" },
+        { name: "XGBoost", icon: "fas fa-bolt text-warning" },
+        { name: "Docker", icon: "devicon-docker-plain colored" },
+        { name: "Kubernetes", icon: "devicon-kubernetes-plain colored" },
+        { name: "Azure", icon: "devicon-azure-plain colored" },
+        { name: "Google Cloud", icon: "devicon-googlecloud-plain colored" },
+        { name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark colored" },
+        { name: "Databricks", icon: "devicon-apache-plain colored" },
+        { name: "MLflow", icon: "fas fa-flask text-info" },
+        { name: "Airflow", icon: "devicon-apache-plain colored" },
+        { name: "Kafka", icon: "devicon-apachekafka-original colored" },
+        { name: "FastAPI", icon: "devicon-fastapi-plain colored" },
+        { name: "Django 5", icon: "devicon-django-plain colored" },
+        { name: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
+        { name: "MySQL", icon: "devicon-mysql-plain colored" },
+        { name: "MongoDB", icon: "devicon-mongodb-plain colored" },
+        { name: "Power BI", icon: "fas fa-chart-pie text-warning" },
+        { name: "Git", icon: "devicon-git-plain colored" },
+        { name: "LangChain", icon: "fas fa-link text-success" },
+        { name: "LangGraph", icon: "fas fa-network-wired text-info" }
+    ];
+
+    // Official Fallback Repositories matching exact user pipeline
+    const FALLBACK_REPOS = [
+        {
+            id: 1,
+            name: "favorita-store-sales-forecasting-mlops",
+            description: "End-to-End Retail Forecasting & Intelligence System. Features automated Medallion ETL pipeline, purge-validated temporal feature engine for multi-series demand, gradient boosting models, inventory risk evaluation, MLflow model registry, FastAPI REST service, and Streamlit UI.",
+            language: "Jupyter Notebook",
+            updated_at: "2026-09-19T10:00:00Z",
+            html_url: `https://github.com/${GITHUB_USERNAME}/favorita-store-sales-forecasting-mlops`,
+            stargazers_count: 0,
+            forks_count: 0
+        },
+        {
+            id: 2,
+            name: "Credit-Risk---XGboost",
+            description: "Proyecto de analisis de riesgo crediticio con desbalance de clases en la variable a predecir, desarrollado en databricks y ejecutado en un notebook con XGBoost",
+            language: "Jupyter Notebook",
+            updated_at: "2026-08-28T10:00:00Z",
+            html_url: `https://github.com/${GITHUB_USERNAME}/Credit-Risk---XGboost`,
+            stargazers_count: 0,
+            forks_count: 0
+        },
+        {
+            id: 3,
+            name: "Production-Grade-Serverless-ML-Pipeline-with-Least-Privilege-IAM-on-GCP",
+            description: "Production-ready serverless ML inference pipeline orchestrating data preparation in BigQuery, GCS model retrieval, and batch prediction with Vertex AI Pipelines (KFP) & Cloud Run. Features enterprise-grade multi-project separation and strict least-privilege IAM configuration.",
+            language: "Python",
+            updated_at: "2026-08-03T10:00:00Z",
+            html_url: `https://github.com/${GITHUB_USERNAME}/Production-Grade-Serverless-ML-Pipeline-with-Least-Privilege-IAM-on-GCP`,
+            stargazers_count: 0,
+            forks_count: 0
+        },
+        {
+            id: 4,
+            name: "ISP-CRM-AI",
+            description: "Proyecto de implementación de un CRM para un ISP potenciado por IA",
+            language: "Dart",
+            updated_at: "2026-07-22T10:00:00Z",
+            html_url: `https://github.com/${GITHUB_USERNAME}/ISP-CRM-AI`,
+            stargazers_count: 0,
+            forks_count: 0
+        },
+        {
+            id: 5,
+            name: "Agenda-bot",
+            description: "Implementación técnica en curso.",
+            language: "JavaScript",
+            updated_at: "2026-07-15T10:00:00Z",
+            html_url: `https://github.com/${GITHUB_USERNAME}/Agenda-bot`,
+            stargazers_count: 0,
+            forks_count: 0
+        },
+        {
+            id: 6,
+            name: "Railway-FastApi-Datapath",
+            description: "Este proyecto consiste en el desarrollo, contenedorización y despliegue de una API de Machine Learning utilizando el framework FastAPI.",
+            language: "Python",
+            updated_at: "2026-07-14T10:00:00Z",
+            html_url: `https://github.com/${GITHUB_USERNAME}/Railway-FastApi-Datapath`,
+            stargazers_count: 0,
+            forks_count: 0
+        }
     ];
 
     useEffect(() => {
@@ -21,17 +107,20 @@ function Home() {
             try {
                 // Fetch internal projects
                 const projectsRes = await axios.get(getApiUrl('/api/projects/'));
-                setProjects(projectsRes.data);
-
-                // Fetch internal books
-                const booksRes = await axios.get(getApiUrl('/api/books/'));
-                setBooks(booksRes.data.slice(0, 3));
+                if (projectsRes.data && projectsRes.data.length > 0) {
+                    setProjects(projectsRes.data);
+                }
 
                 // Fetch GitHub repos
                 const githubRes = await axios.get(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`);
-                setGithubRepos(githubRes.data);
+                if (githubRes.data && githubRes.data.length > 0) {
+                    setGithubRepos(githubRes.data);
+                } else {
+                    setGithubRepos(FALLBACK_REPOS);
+                }
             } catch (err) {
-                console.error("Error fetching data", err);
+                console.warn("Using fallback GitHub repos:", err);
+                setGithubRepos(FALLBACK_REPOS);
             } finally {
                 setLoading(false);
             }
@@ -40,127 +129,183 @@ function Home() {
         fetchData();
     }, []);
 
+    const reposToDisplay = githubRepos.length > 0 ? githubRepos : FALLBACK_REPOS;
+
     return (
         <div className="container-fluid p-0">
-            {/* Legend/Hero Section */}
-            <div className="container">
-                <div className="row align-items-center py-5 mb-3 mt-4">
-                    <div className="col-lg-7 text-start">
-                        <h1 className="display-1 fw-bold mb-1" style={{ letterSpacing: '-3px' }}>
-                            Wladimir <span className="text-gradient">Cabascango</span>
+            {/* HERO SECTION — EXACT HIERARCHY AS SPECIFIED */}
+            <section className="hero">
+                <div className="hero__stage">
+                    <div className="hero__art">
+                        <h1 className="name">
+                            <span>Wladimir</span>
+                            <span>Cabascango</span>
                         </h1>
-                        <div className="hero-subtitle mb-4 text-white-50">MLOPS ENGINEER | DATA SCIENTIST</div>
+                        <img 
+                            className="hero__photo" 
+                            src="/profile_hero.png" 
+                            alt="Wladimir Cabascango" 
+                            onError={(e) => {
+                                e.target.src = getApiUrl('/static/images/profile3.png');
+                            }}
+                        />
+                    </div>
+                    
+                    <div className="hero__info">
+                        <div className="hero-role-text">MLOps Engineer & Data Scientist</div>
                         
-                        <p className="lead text-secondary mb-5 mt-4" style={{ maxWidth: '650px', lineHeight: '1.8', fontSize: '1.2rem' }}>
-                            Diseño y despliego arquitecturas de Inteligencia Artificial que escalan del laboratorio a la producción industrial. Especializado en el ciclo de vida completo (E2E) de la IA, con enfoque en Computer Vision, Optimización Logística y Sistemas RAG sobre infraestructuras cloud (Azure/GCP).
+                        <p className="hero-bio-text">
+                            Científico de Datos e Ingeniero de Machine Learning con más de 10 años en tecnología y especialización en MLOps, arquitecturas RAG e IA industrial. Transformo modelos matemáticos en sistemas de producción escalables, estables y de alto impacto de negocio.
                         </p>
-                        <div className="d-flex flex-wrap gap-3">
-                            <Link to="/projects" className="btn-fuyu btn-premium text-decoration-none">
-                                <i className="fas fa-rocket me-2"></i> Ver Proyectos
+                        
+                        <div className="d-flex flex-wrap gap-2">
+                            <Link to="/projects" className="btn-hero-dark">
+                                <i className="fas fa-sparkles text-warning"></i>
+                                <span>Ver Proyectos</span>
                             </Link>
-                            <a href="https://wa.me/593939008880" target="_blank" rel="noopener noreferrer" className="btn-fuyu btn-whatsapp text-decoration-none">
-                                <i className="fab fa-whatsapp me-2 fs-4"></i> WhatsApp
-                            </a>
-                            <a href="mailto:wladimireder@gmail.com" className="btn-fuyu btn-email text-decoration-none">
-                                <i className="far fa-envelope me-2 fs-5"></i> Email
+                            <a 
+                                href="https://wa.me/593939008880" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="btn-hero-white"
+                            >
+                                <i className="fab fa-whatsapp text-success fs-5"></i>
+                                <span>WhatsApp</span>
                             </a>
                         </div>
                     </div>
-                    <div className="col-lg-5 text-center d-none d-lg-block">
-                        <div className="position-relative d-inline-block">
-                            <div className="position-absolute top-50 start-50 translate-middle" style={{ width: '120%', height: '120%', background: 'var(--accent-gradient)', filter: 'blur(80px)', opacity: '0.1', zIndex: -1 }}></div>
-                            <img 
-                                src={getApiUrl('/static/images/profile.webp')} 
-                                alt="Wladimir Cabascango" 
-                                className="rounded-circle shadow-lg border border-secondary border-opacity-10 grayscale-on-hover mb-4"
-                                style={{ width: "380px", height: "380px", objectFit: "cover", transition: 'all 0.5s ease' }} 
-                            />
-                            {/* Social Networks Icons Directly Under Photo */}
-                            <div className="d-flex justify-content-center gap-3 mt-2">
-                                {[
-                                    { icon: 'fab fa-github', url: 'https://github.com/EderCabascango' },
-                                    { icon: 'fab fa-linkedin-in', url: 'https://www.linkedin.com/in/wladimir-cabascango-data/' },
-                                    { icon: 'fab fa-instagram', url: 'https://www.instagram.com/wladimireder/' },
-                                    { icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/ederwladimir.cabascangovelasquez.7' },
-                                    { icon: 'fab fa-tiktok', url: 'https://www.tiktok.com/@wlad8eder' }
-                                ].map((social, index) => (
-                                    <a key={index} href={social.url} target="_blank" rel="noopener noreferrer" className="social-hero-btn">
-                                        <i className={social.icon}></i>
-                                    </a>
-                                ))}
-                            </div>
+
+                    <div className="hero__quote">
+                        <div className="hero-signature-cursive">
+                            Wladimir Cabascango
+                        </div>
+                        
+                        <div className="hero-quote-row">
+                            <span className="hero-quote-mark">“</span>
+                            <span>I turn data into intelligent solutions</span>
+                        </div>
+
+                        <div className="hero-social-icons-only">
+                            <a 
+                                href="https://www.linkedin.com/in/wladimir-cabascango-data/" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="social-circle-btn"
+                                title="LinkedIn"
+                            >
+                                <i className="fab fa-linkedin-in text-info"></i>
+                            </a>
+                            <a 
+                                href="https://github.com/EderCabascango" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="social-circle-btn"
+                                title="GitHub"
+                            >
+                                <i className="fab fa-github"></i>
+                            </a>
+                            <a 
+                                href="https://www.instagram.com/wladimireder/" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="social-circle-btn"
+                                title="Instagram"
+                            >
+                                <i className="fab fa-instagram text-danger"></i>
+                            </a>
+                            <a 
+                                href="https://www.facebook.com/ederwladimir.cabascangovelasquez.7" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="social-circle-btn"
+                                title="Facebook"
+                            >
+                                <i className="fab fa-facebook-f text-primary"></i>
+                            </a>
+                            <a 
+                                href="https://www.tiktok.com/@wlad8eder" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="social-circle-btn"
+                                title="TikTok"
+                            >
+                                <i className="fab fa-tiktok text-white"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* Infinite Skills Ticker - Now integrated without 'bar' look */}
-            <div className="skills-ticker mb-5">
-                <div className="ticker-content">
-                    {[...SKILLS, ...SKILLS].map((skill, index) => (
-                        <div className="ticker-item" key={index}>
-                            <i className="fas fa-microchip x-small opacity-30"></i>
-                            {skill}
+            {/* INFINITE SKILLS TICKER WITH REAL LOGOS */}
+            <section className="skills-ticker-wrapper">
+                <div className="skills-ticker-track">
+                    {[...SKILLS_LIST, ...SKILLS_LIST].map((skill, index) => (
+                        <div className="skill-pill" key={index}>
+                            <i className={skill.icon}></i>
+                            <span>{skill.name}</span>
                         </div>
                     ))}
                 </div>
-            </div>
+            </section>
 
-            <div className="container">
-                {/* Especialidades Section */}
-                <div className="py-5 mb-5">
+            <div className="container py-5">
+                {/* LO QUE HAGO */}
+                <section className="py-5">
+                    <div className="text-center mb-5">
+                        <span className="badge-tech mb-2">CAPACIDADES TÉCNICAS</span>
+                        <h2 className="section-title">LO QUE <span className="text-gradient">HAGO</span></h2>
+                        <p className="text-secondary mx-auto" style={{ maxWidth: '720px', fontSize: '1.05rem', lineHeight: '1.7' }}>
+                            Diseño y despliego sistemas end-to-end: desde la arquitectura de datos e ingeniería de modelos, hasta la infraestructura MLOps lista para producción.
+                        </p>
+                    </div>
+
                     <div className="row g-4">
                         {[
                             {
-                                title: "Data Science & AI",
+                                title: "Machine Learning & Deep Learning",
                                 icon: "fa-brain",
-                                color: "#8b5cf6", // Purple
-                                glow: "rgba(139, 92, 246, 0.4)",
+                                badge: "Modelado & IA",
                                 points: [
-                                    "Arquitecturas RAG Enterprise con orquestación de LLMs (GPT-4o/Claude).",
-                                    "Soluciones de Visión Artificial para conteo y clasificación de productos industriales.",
-                                    "Optimización logística de rutas (VRP) mediante programación heurística avanzada."
+                                    "Desarrollo de modelos predictivos y de clasificación (XGBoost, RandomForest, Redes Neuronales) con alta precisión.",
+                                    "Desarrollo sistemas de IA agéntica mediante LangChain, LangGraph y RAG empresarial.",
+                                    "Evaluación cuantitativa rigurosa mediante técnicas LLM-as-a-judge, análisis de sesgo y benchmark de rendimiento."
                                 ]
                             },
                             {
-                                title: "MLOps & Infrastructure",
+                                title: "MLOps & Cloud Infrastructure",
                                 icon: "fa-infinity",
-                                color: "#3b82f6", // Blue
-                                glow: "rgba(59, 130, 246, 0.4)",
+                                badge: "Producción E2E",
                                 points: [
-                                    "Gestión del ciclo de vida de IA (E2E) con MLflow, Airflow y Docker.",
-                                    "Despliegue de infraestructura segura y escalable en Azure usando Bicep (IaC).",
-                                    "Monitoreo de salud de modelos y observabilidad con Application Insights."
+                                    "Diseño de pipelines de entrenamiento y despliegue continuo (CI/CD) con Azure ML, MLflow y Docker.",
+                                    "Infraestructura como Código (IaC con Bicep) en Azure y GCP para arquitecturas reproducibles y seguras.",
+                                    "Monitoreo de salud del modelo en tiempo real, detección de data drift y observabilidad con Application Insights."
                                 ]
                             },
                             {
-                                title: "Data & BI",
-                                icon: "fa-chart-bar",
-                                color: "#06b6d4", // Cyan
-                                glow: "rgba(6, 182, 212, 0.4)",
+                                title: "Data Engineering & Analytics",
+                                icon: "fa-database",
+                                badge: "Datos & BI",
                                 points: [
-                                    "Diseño de pipelines ETL automatizados para la integración de múltiples fuentes de datos.",
-                                    "Construcción de Dashboards estratégicos en Power BI vinculados a Data Lakes.",
-                                    "Transformación de datos crudos en insights accionables para la prevención de fallos."
+                                    "Construcción de pipelines ETL/ELT automatizados para la integración de múltiples fuentes de datos heterogéneas.",
+                                    "Arquitecturas de almacenamiento con PostgreSQL, pgvector para búsqueda vectorial, MySQL y Data Lakes.",
+                                    "Desarrollo de Dashboards ejecutivos interactivos en Power BI conectados a fuentes en tiempo real."
                                 ]
                             }
                         ].map((item, index) => (
                             <div className="col-lg-4 col-md-6" key={index}>
-                                <div className="specialty-card p-5 rounded-4 h-100" style={{ '--card-glow-color': item.glow }}>
-                                    <div className="specialty-icon-wrapper" style={{ color: item.color }}>
-                                        <i className={`fas ${item.icon} fa-2x`}></i>
+                                <div className="specialty-card d-flex flex-column">
+                                    <div className="d-flex justify-content-between align-items-start mb-3">
+                                        <div className="specialty-icon-box">
+                                            <i className={`fas ${item.icon}`}></i>
+                                        </div>
+                                        <span className="badge-tech">{item.badge}</span>
                                     </div>
-                                    <h3 className="fw-bold mb-4" style={{ 
-                                        background: `linear-gradient(135deg, ${item.color} 0%, white 100%)`,
-                                        WebkitBackgroundClip: 'text',
-                                        WebkitTextFillColor: 'transparent',
-                                        fontSize: '1.5rem'
-                                    }}>{item.title}</h3>
-                                    <ul className="list-unstyled specialty-list mb-0">
-                                        {item.points.map((point, i) => (
-                                            <li key={i} className="d-flex align-items-start mb-3">
-                                                <i className="fas fa-caret-right mt-1 me-2" style={{ color: item.color, opacity: 0.6 }}></i>
-                                                {point}
+                                    <h4 className="fw-bold mb-3 text-white" style={{ fontSize: '1.25rem' }}>{item.title}</h4>
+                                    <ul className="list-unstyled mb-0 flex-grow-1">
+                                        {item.points.map((pt, i) => (
+                                            <li key={i} className="d-flex align-items-start mb-3 text-secondary" style={{ fontSize: '0.92rem', lineHeight: '1.6' }}>
+                                                <i className="fas fa-check-circle text-warning mt-1 me-2" style={{ fontSize: '0.85rem' }}></i>
+                                                <span>{pt}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -168,88 +313,98 @@ function Home() {
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
 
-                {/* Professional Experience Section */}
-                <div className="py-5 mb-5">
-                    <h2 className="section-title mb-5">Trayectoria <span className="text-gradient">Profesional</span></h2>
-                    
-                    <div className="experience-timeline">
+                {/* TRAYECTORIA PROFESIONAL */}
+                <section className="py-5 mt-4">
+                    <div className="d-flex flex-wrap justify-content-between align-items-end mb-5">
+                        <div>
+                            <span className="badge-tech mb-2">EXPERIENCIA</span>
+                            <h2 className="section-title mb-0">Trayectoria <span className="text-gradient">Profesional</span></h2>
+                        </div>
+                        <a 
+                            href={cvDownloadUrl} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="btn-premium mt-3 mt-md-0"
+                        >
+                            <i className="fas fa-file-pdf me-2"></i> Descargar CV Completo (PDF)
+                        </a>
+                    </div>
+
+                    <div className="experience-list">
                         {[
                             {
-                                company: "FUYU",
-                                role: "Fundador & Arquitecto de Soluciones de IA",
-                                period: "Enero 2026 – Presente",
-                                location: "Cayambe, Ecuador",
-                                tags: ["SaaS", "Marketplace B2B", "Computer Vision", "RAG", "MLOps", "Azure AI"],
+                                company: "FuyuTech",
+                                role: "Fundador e Ingeniero Lead de IA / MLOps",
+                                period: "Mar 2026 – Presente",
+                                location: "Quito, Ecuador",
+                                tags: ["Azure AI", "GCP", "MLOps", "Docker", "ETL Pipelines", "APIs"],
                                 achievements: [
-                                    "Fundé y lidero una startup tecnológica especializada en la digitalización, optimización logística y comercialización para el sector florícola mediante IA.",
-                                    "Desarrollé FuyuApp: SaaS/Marketplace B2B con gestión de inventario en frío, validación KYB (RUC) y comunicación en tiempo real vía WebSockets.",
-                                    "Diseñé RoseFlow AI: Plataforma E2E con modelos de Computer Vision para clasificación, optimización de rutas con OR-Tools y asistente RAG con PGVector.",
-                                    "Construí Fuyu Enterprise RAG: Sistema de gestión empresarial basado en Azure AI Search y GPT-4o con búsqueda híbrida e infraestructura IaC (Bicep)."
+                                    "Diseñé y construí arquitecturas de datos de extremo a extremo y flujos de automatización comercial integrando pipelines ETL, APIs personalizadas e inteligencia artificial.",
+                                    "Desplegué modelos de Machine Learning y pipelines de MLOps en entornos cloud (Azure/GCP), utilizando seguimiento de experimentos, orquestación de datos y contenedores Docker.",
+                                    "Automaticé procesos de analítica de negocio e integración de datos para reducir tiempos de procesamiento de información y apoyar la toma de decisiones basada en datos."
                                 ]
                             },
                             {
                                 company: "SAITEL.EC",
-                                role: "Ingeniero en Machine Learning / Ingeniero de Datos",
-                                period: "Octubre 2020 – Febrero 2026",
+                                role: "Ingeniero de Machine Learning / Analista de Datos",
+                                period: "Oct 2020 – Feb 2026",
                                 location: "Quito, Ecuador",
-                                tags: ["XGBoost", "MLflow", "Airflow", "Power BI", "Azure Data Lake"],
+                                tags: ["XGBoost", "RandomForest", "Azure ML", "MLflow", "Airflow", "Power BI", "MySQL"],
                                 achievements: [
-                                    "Construí e implementé modelo de predicción de fallos de WAN (precisión del 85%), reduciendo la detección de fallos de 3 horas a 30 minutos.",
-                                    "Diseñé tubería MLOps con Azure ML y MLflow para reentrenamiento automatizado sin tiempo de inactividad.",
-                                    "Automaticé sistema de reportes de red reduciendo errores en 25% y tiempo de procesamiento en 40%.",
-                                    "Construí tableros de monitoreo en tiempo real siguiendo 50+ KPIs con alertas automáticas."
+                                    "Construí e implementé un modelo de predicción de fallos WAN utilizando un ensemble de RandomForest + XGBoost sobre más de 50K eventos de red, alcanzando 85% de precisión.",
+                                    "Reduje el tiempo de detección de fallos de 3 horas a 30 minutos y ayudé a prevenir más de 25 incidentes críticos en 6 meses.",
+                                    "Diseñé un pipeline de MLOps con Azure ML, MLflow y Apache Airflow para reentrenamiento automatizado y mejora continua del modelo, con despliegues sin tiempo de inactividad.",
+                                    "Automaticé el sistema de reportes de red con Python + MySQL, reduciendo los errores operacionales en 25% y el tiempo de procesamiento manual en 40%, con impacto en más de 100 usuarios.",
+                                    "Construí tableros de monitoreo en tiempo real en Power BI conectados a Azure Data Lake, haciendo seguimiento de más de 50 KPIs de red con alertas automatizadas.",
+                                    "Estandaricé la recopilación y el preprocesamiento de datos provenientes de 5 fuentes de red (OLT, ONUs y sistemas internos), mejorando la calidad de los datos para analítica y pipelines de ML."
                                 ]
                             },
                             {
                                 company: "GADIP CAYAMBE",
                                 role: "Analista de TI Junior",
-                                period: "Junio 2019 – Diciembre 2019",
+                                period: "Jun 2019 – Dic 2019",
                                 location: "Cayambe, Ecuador",
-                                tags: ["MySQL", "LAN/WLAN", "IT Support"],
+                                tags: ["MySQL", "LAN/WLAN", "IT Infrastructure", "Soporte Técnico"],
                                 achievements: [
-                                    "Resolví problemas de red LAN/WLAN y proporcioné soporte técnico en infraestructura municipal.",
-                                    "Realicé análisis de bases de datos MySQL para apoyar toma de decisiones estratégicas."
+                                    "Resolví problemas de redes LAN/WLAN y proporcioné soporte técnico para infraestructura municipal.",
+                                    "Realicé análisis de bases de datos MySQL para apoyar la toma de decisiones estratégicas de TI en sistemas municipales."
                                 ]
                             },
                             {
-                                company: "GOBLIN TECHNOLOGY CENTER",
+                                company: "GOBLIN TECH TECHNOLOGY CENTER",
                                 role: "Técnico de Sistemas LAN",
-                                period: "Enero 2010 – Junio 2015",
+                                period: "Ene 2010 – Jun 2015",
                                 location: "Quito, Ecuador",
-                                tags: ["Hardware", "CCTV", "Network Infrastructure"],
+                                tags: ["Hardware", "CCTV", "LAN/WLAN", "Soporte"],
                                 achievements: [
-                                    "Implementé infraestructura empresarial de LAN/WLAN para 100+ usuarios.",
-                                    "Desplegué y administré sistemas de seguridad CCTV y realicé mantenimiento de hardware."
+                                    "Implementé y mantuve infraestructura empresarial LAN/WLAN y proporcioné soporte técnico a más de 100 usuarios.",
+                                    "Desplegué y administré sistemas de seguridad CCTV y realicé mantenimiento preventivo y correctivo de hardware."
                                 ]
                             }
                         ].map((exp, index) => (
-                            <div className="experience-item glass-card p-4 p-md-5 mb-5 border-opacity-5" key={index}>
+                            <div className="exp-card" key={index}>
                                 <div className="row">
-                                    <div className="col-md-4 mb-4 mb-md-0">
-                                        <div className="d-flex flex-column h-100">
-                                            <div className="text-primary fw-bold mb-2" style={{ letterSpacing: '1px', fontSize: '0.9rem' }}>{exp.period}</div>
-                                            <h4 className="fw-bold text-white mb-2" style={{ fontSize: '1.5rem' }}>{exp.company}</h4>
-                                            <div className="text-secondary small mb-4">
-                                                <i className="fas fa-map-marker-alt me-2 text-primary"></i>{exp.location}
-                                            </div>
-                                            <div className="mt-auto d-flex flex-wrap gap-2">
-                                                {exp.tags.map((tag, i) => (
-                                                    <span key={i} className="tech-tag">{tag}</span>
-                                                ))}
-                                            </div>
+                                    <div className="col-lg-4 mb-3 mb-lg-0">
+                                        <div className="text-warning fw-bold small mb-1">{exp.period}</div>
+                                        <h4 className="fw-bold text-white mb-1" style={{ fontSize: '1.35rem' }}>{exp.company}</h4>
+                                        <div className="text-muted small mb-3">
+                                            <i className="fas fa-map-marker-alt me-1 text-warning"></i> {exp.location}
+                                        </div>
+                                        <div className="d-flex flex-wrap gap-2">
+                                            {exp.tags.map((tag, tIdx) => (
+                                                <span key={tIdx} className="badge-tech" style={{ fontSize: '0.72rem' }}>{tag}</span>
+                                            ))}
                                         </div>
                                     </div>
-                                    <div className="col-md-8">
-                                        <h5 className="fw-bold text-gradient mb-4" style={{ fontSize: '1.2rem' }}>{exp.role}</h5>
-                                        <ul className="list-unstyled">
-                                            {exp.achievements.map((item, i) => (
-                                                <li key={i} className="text-secondary mb-3 d-flex align-items-start" style={{ fontSize: '1rem', lineHeight: '1.6' }}>
-                                                    <div className="mt-1 me-3 d-flex align-items-center justify-content-center rounded-circle" style={{ minWidth: '20px', height: '20px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
-                                                        <i className="fas fa-check text-primary" style={{ fontSize: '0.6rem' }}></i>
-                                                    </div>
-                                                    <span>{item}</span>
+                                    <div className="col-lg-8">
+                                        <h5 className="fw-bold text-white mb-3" style={{ fontSize: '1.15rem' }}>{exp.role}</h5>
+                                        <ul className="list-unstyled mb-0">
+                                            {exp.achievements.map((ach, aIdx) => (
+                                                <li key={aIdx} className="d-flex align-items-start mb-2 text-secondary" style={{ fontSize: '0.94rem', lineHeight: '1.6' }}>
+                                                    <i className="fas fa-circle-check text-warning mt-1 me-2" style={{ fontSize: '0.85rem' }}></i>
+                                                    <span>{ach}</span>
                                                 </li>
                                             ))}
                                         </ul>
@@ -258,72 +413,118 @@ function Home() {
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
 
+                {/* FORMACIÓN Y CERTIFICACIONES CLAVE */}
+                <section className="py-5 mt-3">
+                    <div className="text-center mb-5">
+                        <span className="badge-tech mb-2">EDUCACIÓN CONTINUA</span>
+                        <h2 className="section-title">Certificaciones y <span className="text-gradient">Especialización</span></h2>
+                    </div>
 
-                {/* GitHub Recent Repos */}
-                <div className="py-5 mt-5">
-                    <div className="mb-5 text-center">
-                        <h2 className="section-title mb-1">Pipeline de <span className="text-gradient">Desarrollo Continuo</span></h2>
+                    <div className="row g-3">
+                        {[
+                            { title: "Agentic AI with LangChain and LangGraph", issuer: "IBM & Coursera", year: "2026", icon: "fa-robot text-info" },
+                            { title: "Bootcamp en Ingeniería MLOps", issuer: "Datapath", year: "2026", icon: "fa-certificate text-warning" },
+                            { title: "Google Cloud Computing Foundations", issuer: "Google Cloud", year: "2026", icon: "devicon-googlecloud-plain colored" },
+                            { title: "Model Context Protocol (MCP) & Agent Skills", issuer: "Anthropic", year: "2026", icon: "fa-network-wired text-success" },
+                            { title: "Azure AI Fundamentals (AI-900)", issuer: "Microsoft", year: "2025", icon: "devicon-azure-plain colored" },
+                            { title: "Especialización en Deep Learning", issuer: "Coursera & DeepLearning.AI", year: "2025", icon: "fa-brain text-warning" },
+                            { title: "Ingeniería en Telecomunicaciones", issuer: "Universidad Técnica del Norte", year: "2015 – 2021", icon: "fa-graduation-cap text-primary" }
+                        ].map((cert, idx) => (
+                            <div className="col-md-6 col-lg-4" key={idx}>
+                                <div className="glass-card p-3 h-100 d-flex align-items-center gap-3">
+                                    <div className="specialty-icon-box mb-0" style={{ width: '44px', height: '44px', minWidth: '44px' }}>
+                                        <i className={cert.icon}></i>
+                                    </div>
+                                    <div className="flex-grow-1">
+                                        <div className="fw-bold text-white" style={{ fontSize: '0.92rem' }}>{cert.title}</div>
+                                        <div className="text-muted small">{cert.issuer} • <span className="text-warning">{cert.year}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* PIPELINE DE DESARROLLO CONTINUO (REPOSITORIOS GITHUB) */}
+                <section className="py-5 mt-4">
+                    <div className="mb-4 text-center">
+                        <h2 className="section-title mb-2">
+                            Pipeline de <span className="text-gradient">Desarrollo Continuo</span>
+                        </h2>
                         <p className="text-secondary">Repositorios con implementaciones técnicas recientes en GitHub.</p>
                     </div>
+
                     <div className="row g-4">
-                        {loading ? (
-                            <div className="text-center py-5">
-                                <div className="spinner-border text-primary" role="status"></div>
-                            </div>
-                        ) : (
-                            githubRepos.map(repo => (
-                                <div className="col-md-4" key={repo.id}>
-                                    <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="text-decoration-none">
-                                        <div className="glass-card p-4 h-100 d-flex flex-column border-opacity-5">
-                                            <div className="d-flex justify-content-between mb-3">
-                                                <i className="fab fa-github fa-2x text-white-50"></i>
-                                                <div className="d-flex gap-3 small text-secondary">
-                                                    <span><i className="far fa-star me-1"></i>{repo.stargazers_count}</span>
-                                                    <span><i className="fas fa-code-branch me-1"></i>{repo.forks_count}</span>
-                                                </div>
-                                            </div>
-                                            <h5 className="fw-bold mb-2 text-white">{repo.name}</h5>
-                                            <p className="text-secondary small flex-grow-1 mb-4">
-                                                {repo.description || "Implementación técnica en curso."}
-                                            </p>
-                                            <div className="d-flex gap-2">
-                                                {repo.language && <span className="badge-tech">{repo.language}</span>}
-                                                <span className="badge-tech text-uppercase" style={{ fontSize: '0.65rem' }}>Updated: {new Date(repo.updated_at).toLocaleDateString()}</span>
+                        {reposToDisplay.map((repo, rIdx) => (
+                            <div className="col-md-6 col-lg-4" key={repo.id || rIdx}>
+                                <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="text-decoration-none">
+                                    <div className="repo-card">
+                                        <div className="d-flex justify-content-between align-items-center mb-3">
+                                            <i className="fab fa-github fa-2x text-white-50"></i>
+                                            <div className="d-flex gap-3 small text-muted">
+                                                <span><i className="far fa-star me-1"></i>{repo.stargazers_count ?? 0}</span>
+                                                <span><i className="fas fa-code-branch me-1"></i>{repo.forks_count ?? 0}</span>
                                             </div>
                                         </div>
-                                    </a>
-                                </div>
-                            ))
-                        )}
+                                        <h5 className="repo-card-title mb-2">{repo.name}</h5>
+                                        <p className="repo-card-desc">
+                                            {repo.description || "Implementación técnica de Machine Learning / MLOps en curso."}
+                                        </p>
+                                        <div className="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary border-opacity-10">
+                                            {repo.language && <span className="repo-tag">{repo.language}</span>}
+                                            <span className="repo-updated">
+                                                UPDATED: {new Date(repo.updated_at).toLocaleDateString('en-US')}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        ))}
                     </div>
-                </div>
+                </section>
 
-                {/* CTA Section */}
-                <div className="py-5 mt-5 mb-5">
-                    <div className="glass-card p-5 text-center border-opacity-20" style={{ background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%)' }}>
-                        <h2 className="fw-bold mb-4 display-6">¿Preparado para escalar tu solución de IA?</h2>
-                        <p className="text-secondary mb-5 mx-auto" style={{ maxWidth: '700px', fontSize: '1.1rem' }}>
-                            Mi enfoque combina el rigor científico con la ingeniería de producción para garantizar que los modelos de Machine Learning no solo sean precisos, sino también estables, escalables y rentables.
+                {/* CALL TO ACTION FINAL */}
+                <section className="py-5 my-4">
+                    <div className="glass-card p-5 text-center position-relative overflow-hidden" style={{ background: 'radial-gradient(circle at 50% 50%, rgba(255, 87, 34, 0.15) 0%, rgba(14, 16, 23, 0.95) 100%)' }}>
+                        <span className="badge-tech mb-3">CONTACTO DIRECTO</span>
+                        <h2 className="fw-bold mb-3 display-6 text-white">¿Listo para escalar tu arquitectura de IA a Producción?</h2>
+                        <p className="text-secondary mb-4 mx-auto" style={{ maxWidth: '680px', fontSize: '1.05rem', lineHeight: '1.7' }}>
+                            Combino experiencia en telecomunicaciones, rigor analítico en Machine Learning e ingeniería MLOps para construir modelos que resuelven problemas reales y generan valor tangible.
                         </p>
                         <div className="d-flex justify-content-center flex-wrap gap-3">
-                            <a href={getApiUrl('/static/files/cv.pdf')} target="_blank" rel="noopener noreferrer" className="btn-fuyu btn-premium">
-                                <i className="fas fa-file-download me-2"></i> Reporte Profesional (CV)
+                            <a 
+                                href={cvDownloadUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="btn-hero-accent"
+                            >
+                                <i className="fas fa-file-pdf"></i>
+                                <span>Descargar CV Completo</span>
                             </a>
-                            <a href="https://wa.me/593939008880" target="_blank" rel="noopener noreferrer" className="btn-fuyu btn-whatsapp text-decoration-none">
-                                <i className="fab fa-whatsapp me-2 fs-4"></i> WhatsApp
+                            <a 
+                                href="https://wa.me/593939008880" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="btn-hero-white"
+                            >
+                                <i className="fab fa-whatsapp text-success fs-5"></i>
+                                <span>Escribir por WhatsApp</span>
                             </a>
-                            <a href="mailto:wladimireder@gmail.com" className="btn-fuyu btn-email text-decoration-none">
-                                <i className="far fa-envelope me-2 fs-5"></i> Contactar por Email
+                            <a 
+                                href="mailto:wladimireder@gmail.com" 
+                                className="btn-hero-dark"
+                            >
+                                <i className="far fa-envelope text-warning"></i>
+                                <span>wladimireder@gmail.com</span>
                             </a>
                         </div>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
     );
 }
 
 export default Home;
-
