@@ -155,7 +155,7 @@ function Home() {
                         <div className="hero-role-text">MLOps Engineer & Data Scientist</div>
                         
                         <p className="hero-bio-text">
-                            Científico de Datos e Ingeniero de Machine Learning con más de 10 años en tecnología y especialización en MLOps, arquitecturas RAG e IA industrial. Transformo modelos matemáticos en sistemas de producción escalables, estables y de alto impacto de negocio.
+                            Científico de Datos e Ingeniero MLOps con +10 años de trayectoria en el sector tecnológico y 3 años enfocado en el desarrollo y despliegue de soluciones de Machine Learning. Especializado en arquitecturas RAG y pipelines de datos en producción.
                         </p>
                         
                         <div className="d-flex flex-wrap gap-2">
