@@ -1,26 +1,11 @@
-import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
 import { getApiUrl } from '../api/config';
+import { PROJECTS } from '../data/projects';
 
 function ProjectDetail() {
     const { id } = useParams();
-    const [project, setProject] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const project = PROJECTS.find(p => String(p.id) === id);
 
-    useEffect(() => {
-        axios.get(getApiUrl(`/api/projects/${id}/`))
-            .then(res => {
-                setProject(res.data);
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error("Error fetching project details", err);
-                setLoading(false);
-            });
-    }, [id]);
-
-    if (loading) return <div className="text-center py-5"><div className="spinner-border text-primary" role="status"></div></div>;
     if (!project) return <div className="text-center py-5 text-muted"><h4>Proyecto no encontrado.</h4></div>;
 
     const datasets = project.resources?.filter(r => r.resource_type === 'dataset') || [];

@@ -262,13 +262,14 @@ function Home() {
                     <div className="row g-4">
                         {[
                             {
-                                title: "Machine Learning & Deep Learning",
+                                title: "Machine Learning & IA Agéntica",
                                 icon: "fa-brain",
                                 badge: "Modelado & IA",
                                 points: [
-                                    "Desarrollo de modelos predictivos y de clasificación (XGBoost, RandomForest, Redes Neuronales) con alta precisión.",
-                                    "Desarrollo sistemas de IA agéntica mediante LangChain, LangGraph y RAG empresarial.",
-                                    "Evaluación cuantitativa rigurosa mediante técnicas LLM-as-a-judge, análisis de sesgo y benchmark de rendimiento."
+                                    "Modelos predictivos y de clasificación con XGBoost, Random Forest y redes neuronales.",
+                                    "Agentes de IA con LangChain y LangGraph, con herramientas, MCP y consultas en lenguaje natural sobre datos del negocio.",
+                                    "RAG empresarial con búsqueda híbrida y evaluación de respuestas con LLM-as-a-judge.",
+                                    "Monitoreo y observabilidad de LLMs y agentes: trazas, latencia, costos y calidad de respuestas."
                                 ]
                             },
                             {
@@ -337,7 +338,7 @@ function Home() {
                             {
                                 company: "FuyuTech",
                                 role: "Fundador e Ingeniero Lead de IA / MLOps",
-                                period: "Mar 2026 – Presente",
+                                period: "Ene 2026 – Presente",
                                 location: "Quito, Ecuador",
                                 tags: ["Azure AI", "GCP", "MLOps", "Docker", "ETL Pipelines", "APIs"],
                                 achievements: [
@@ -424,13 +425,13 @@ function Home() {
 
                     <div className="row g-3">
                         {[
-                            { title: "Agentic AI with LangChain and LangGraph", issuer: "IBM & Coursera", year: "2026", icon: "fa-robot text-info" },
-                            { title: "Bootcamp en Ingeniería MLOps", issuer: "Datapath", year: "2026", icon: "fa-certificate text-warning" },
+                            { title: "Agentic AI with LangChain and LangGraph", issuer: "IBM & Coursera", year: "2026", icon: "fas fa-robot text-info" },
+                            { title: "Bootcamp en Ingeniería MLOps", issuer: "Datapath", year: "2026", icon: "fas fa-certificate text-warning" },
                             { title: "Google Cloud Computing Foundations", issuer: "Google Cloud", year: "2026", icon: "devicon-googlecloud-plain colored" },
-                            { title: "Model Context Protocol (MCP) & Agent Skills", issuer: "Anthropic", year: "2026", icon: "fa-network-wired text-success" },
+                            { title: "Model Context Protocol (MCP) & Agent Skills", issuer: "Anthropic", year: "2026", icon: "fas fa-network-wired text-success" },
                             { title: "Azure AI Fundamentals (AI-900)", issuer: "Microsoft", year: "2025", icon: "devicon-azure-plain colored" },
-                            { title: "Especialización en Deep Learning", issuer: "Coursera & DeepLearning.AI", year: "2025", icon: "fa-brain text-warning" },
-                            { title: "Ingeniería en Telecomunicaciones", issuer: "Universidad Técnica del Norte", year: "2015 – 2021", icon: "fa-graduation-cap text-primary" }
+                            { title: "Especialización en Deep Learning", issuer: "Coursera & DeepLearning.AI", year: "2025", icon: "fas fa-brain text-warning" },
+                            { title: "Ingeniería en Telecomunicaciones", issuer: "Universidad Técnica del Norte", year: "2015 – 2021", icon: "fas fa-graduation-cap text-primary" }
                         ].map((cert, idx) => (
                             <div className="col-md-6 col-lg-4" key={idx}>
                                 <div className="glass-card p-3 h-100 d-flex align-items-center gap-3">

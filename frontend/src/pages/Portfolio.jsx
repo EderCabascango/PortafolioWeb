@@ -1,26 +1,8 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 import { getApiUrl } from '../api/config';
+import { PROJECTS as projects } from '../data/projects';
 
 function Portfolio() {
-    const [projects, setProjects] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        axios.get(getApiUrl('/api/projects/'))
-            .then(res => {
-                setProjects(res.data);
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error("Error fetching projects", err);
-                setLoading(false);
-            });
-    }, []);
-
-    if (loading) return <div className="text-center py-5"><div className="spinner-border text-primary" role="status"></div></div>;
-
     return (
         <div className="container py-5">
             <h2 className="section-title mb-5">Portafolio - <span className="text-gradient">Proyectos</span></h2>

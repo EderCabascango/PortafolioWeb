@@ -5,7 +5,7 @@ function Footer() {
                 <div className="row g-4 align-items-center">
                     <div className="col-lg-4 text-center text-lg-start">
                         <h4 className="fw-bold mb-2">Wladimir <span className="text-gradient">Cabascango</span></h4>
-                        <p className="text-secondary small mb-0">Senior ML Engineer & MLOps Specialist.</p>
+                        <p className="text-secondary small mb-0">ML Engineer & MLOps Specialist.</p>
                     </div>
                     <div className="col-lg-4 text-center">
                         <div className="d-flex justify-content-center gap-3">

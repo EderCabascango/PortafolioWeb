@@ -587,3 +587,8 @@ body {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.25);
 }
+/* Texto gris legible sobre el fondo oscuro (Bootstrap lo deja casi negro) */
+.text-muted { color: #9ca3af !important; }
+.text-secondary { color: #b6bcc8 !important; }
+.bg-white .text-muted, .bg-light .text-muted,
+.bg-white .text-secondary, .bg-light .text-secondary { color: #6b7280 !important; }
